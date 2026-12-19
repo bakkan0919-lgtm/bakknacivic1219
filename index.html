@@ -1,0 +1,2973 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="canopy">
+  <title>公民生活探索號：校園、社區與部落｜七年級公民自學互動網站</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..600&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js" defer></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Canopy Style Tokens (Earth Strata & Natural Pigments) */
+      --background: #faf6ef;
+      --surface-container-low: #f0eae0;
+      --surface-container: #e8e0d2;
+      --surface-container-high: #ddd3c2;
+      --surface-paper: #fdfaf4;
+
+      /* Ink */
+      --on-surface: #2a302b;
+      --on-surface-variant: #4a524b;
+
+      /* Lines */
+      --outline: #737872;
+      --outline-variant: #cbc5b8;
+
+      /* Accents */
+      --primary: #366948;
+      --primary-hover: #2a5539;
+      --on-primary: #ffffff;
+      --primary-container: #d8efe0;
+      --on-primary-container: #1f4d30;
+      --secondary: #5c635c;
+      --tertiary: #8f5822;
+      --tertiary-container: #f2d4a7;
+      --on-tertiary-container: #6e3f0c;
+      --error: #b83230;
+      --on-error: #ffffff;
+      --error-container: #f9dedc;
+      --on-error-container: #6b1414;
+
+      /* Data & Illustration Pigments (Colored-Pencil Palette) */
+      --data-1: #366948;
+      --data-2: #8f5822;
+      --data-3: #a85438;
+      --data-4: #4b6b78;
+      --data-context: #b5b0a3;
+      --pencil-sky: #dce9ee;
+      --pencil-sun: #f6e1b8;
+      --pencil-terracotta-soft: #f2dcd4;
+
+      /* Fonts (Non-Latin TC listed first per Design Foundation) */
+      --font-headline: 'Noto Serif TC', 'Literata', serif;
+      --font-body: 'Noto Sans TC', 'Nunito Sans', sans-serif;
+      --font-label: 'Geist Mono', 'Noto Sans TC', monospace;
+
+      /* Shape */
+      --rounded: 0.625rem;
+      --rounded-lg: 1rem;
+      --rounded-full: 9999px;
+
+      /* Effects */
+      --shadow-soft: 0 4px 20px rgb(42 48 43 / 0.06);
+      --shadow-soft-hover: 0 8px 28px rgb(42 48 43 / 0.10);
+      --border-soft: 1px solid rgb(203 197 184 / 0.85);
+      --border-dashed: 2px dashed rgb(115 120 114 / 0.55);
+      --focus-glow: 0 0 0 4px rgb(54 105 72 / 0.22);
+
+      /* 2. Shared Semantic & Focus Tokens */
+      --positive: #235c3a;
+      --positive-container: #d8efe0;
+      --warning: #8f5822;
+      --warning-container: #f2d4a7;
+      --focus: #366948;
+
+      /* 3. Type Scale (Narrative, >= 16px body) */
+      --display-size: clamp(2rem, 1.4rem + 2.4vw, 3.1rem);
+      --headline-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.05rem);
+      --subhead-size: clamp(1.1875rem, 1.08rem + 0.45vw, 1.4rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.2vw, 1.15rem);
+      --label-size: clamp(0.8125rem, 0.78rem + 0.12vw, 0.875rem);
+
+      /* 4. Spacing Scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* 5. Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base Reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html {
+      scroll-behavior: smooth;
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      background-image:
+        radial-gradient(var(--outline-variant) 0.75px, transparent 0.75px),
+        radial-gradient(var(--surface-container) 0.65px, var(--background) 0.65px);
+      background-size: 28px 28px;
+      background-position: 0 0, 14px 14px;
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.7;
+    }
+    header { position: static !important; }
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+    img, svg { max-width: 100%; }
+
+    /* Focus Ring (Accessibility >= 3:1 contrast) */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+      box-shadow: var(--focus-glow);
+    }
+
+    /* Skip Link */
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: var(--space-sm);
+      z-index: 1000;
+      background: var(--primary);
+      color: var(--on-primary);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-weight: 700;
+      text-decoration: none;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+    }
+    .skip-link:focus {
+      left: var(--space-md);
+    }
+
+    /* Screen-reader only live region */
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* Main Container */
+    .page-shell {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: var(--space-lg) var(--space-md) var(--space-2xl);
+      display: grid;
+      gap: var(--space-xl);
+    }
+    .page-shell * { min-width: 0; }
+
+    /* Typography Hierarchy */
+    .kicker {
+      font-family: var(--font-body);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--tertiary);
+      margin: 0 0 var(--space-xs) 0;
+    }
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      color: var(--on-surface);
+      margin: 0;
+      font-weight: 700;
+    }
+    h1 {
+      font-size: var(--display-size);
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+    }
+    h2 {
+      font-size: var(--headline-size);
+      line-height: 1.25;
+      margin-bottom: var(--space-sm);
+    }
+    h3 {
+      font-size: var(--subhead-size);
+      line-height: 1.35;
+      margin-bottom: var(--space-sm);
+    }
+    p {
+      margin: 0 0 var(--space-md) 0;
+      max-width: 65ch;
+    }
+    p:last-child { margin-bottom: 0; }
+
+    /* Hero Section */
+    .hero-block {
+      background: var(--surface-paper);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      box-shadow: var(--shadow-soft);
+      border: var(--border-soft);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-lg);
+      align-items: center;
+    }
+    .hero-lede {
+      font-size: clamp(1.125rem, 1.05rem + 0.3vw, 1.25rem);
+      color: var(--on-surface-variant);
+      margin-top: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .meta-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+      font-weight: 700;
+      background: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      border: var(--border-soft);
+    }
+    .badge-pill.is-warm {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border-color: transparent;
+    }
+    .badge-pill.is-leaf {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: transparent;
+    }
+    .privacy-banner {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      font-size: var(--label-size);
+      font-weight: 700;
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+    }
+
+    /* Canopy Signature Almanac / Progress Nav Strip */
+    .almanac-nav {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      border: var(--border-soft);
+      box-shadow: var(--shadow-soft);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .almanac-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .almanac-title {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--secondary);
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .progress-bar-wrap {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      flex: 1 1 220px;
+      max-width: 340px;
+    }
+    .progress-track {
+      flex: 1;
+      height: 12px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+      border: var(--border-soft);
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+    .progress-text {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--primary);
+      white-space: nowrap;
+    }
+    .almanac-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(165px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .step-nav-btn {
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--border-soft);
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .step-nav-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-soft);
+      background: var(--surface-paper);
+    }
+    .step-nav-btn.is-prep {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border-color: transparent;
+    }
+    .step-nav-btn.is-peak {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: transparent;
+    }
+    .step-nav-code {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xs);
+    }
+    .step-nav-name {
+      font-size: 0.95rem;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    /* Unit Sections */
+    .unit-section {
+      background: var(--surface-paper);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      box-shadow: var(--shadow-soft);
+      border: var(--border-soft);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .unit-header {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr);
+      gap: var(--space-lg);
+      align-items: center;
+      padding-bottom: var(--space-md);
+      border-bottom: var(--border-dashed);
+    }
+    .unit-time-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-tertiary-container);
+      background: var(--tertiary-container);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      margin-bottom: var(--space-sm);
+    }
+
+    /* Hand-drawn Illustration Frame */
+    .sketch-frame {
+      background: var(--background);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-sm);
+      border: var(--border-dashed);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      align-items: center;
+    }
+    .sketch-caption {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-align: center;
+      margin: 0;
+    }
+
+    /* Canopy Cards & Asymmetric Layout */
+    .card-grid-asym {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .card-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      border: 0;
+    }
+    .card.is-leaf-highlight {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .card.is-leaf-highlight h3,
+    .card.is-leaf-highlight h4 {
+      color: var(--on-primary-container);
+    }
+    .card.is-interactive-panel {
+      background: var(--surface-container-low);
+      box-shadow: var(--shadow-soft);
+      border: var(--border-soft);
+    }
+
+    /* Structured Tables (No vertical rules) */
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: var(--rounded);
+      background: var(--surface-paper);
+      border: var(--border-soft);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 1rem;
+    }
+    th {
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-weight: 700;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 2px solid var(--outline-variant);
+    }
+    td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--border-soft);
+      vertical-align: top;
+    }
+    tr:last-child td { border-bottom: 0; }
+
+    /* Lists */
+    .clean-list {
+      margin: 0;
+      padding-left: 1.35rem;
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .clean-list li {
+      max-width: 65ch;
+    }
+
+    /* Interactive Zone Header */
+    .task-box {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      border: var(--border-soft);
+      box-shadow: var(--shadow-soft);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .task-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .task-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-size: var(--label-size);
+      font-weight: 700;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--surface-paper);
+      color: var(--primary);
+      border: var(--border-soft);
+    }
+
+    /* Buttons (Minimum 44x44px Touch Target, 8px+ gap) */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .btn {
+      min-width: 44px;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded);
+      border: 0;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 1rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      text-decoration: none;
+      transition: background-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      transform: none;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-soft);
+    }
+    .btn-secondary {
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border: var(--border-soft);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-container-high);
+      transform: translateY(-1px);
+    }
+    .btn-warning-confirm {
+      background: var(--error);
+      color: var(--on-error);
+    }
+
+    /* Matching Interaction */
+    .match-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-md);
+    }
+    .match-col {
+      display: grid;
+      gap: var(--space-sm);
+      align-content: start;
+    }
+    .match-col-title {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .match-item-btn {
+      min-height: 52px;
+      width: 100%;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-paper);
+      color: var(--on-surface);
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .match-item-btn:hover {
+      background: var(--surface-container);
+      transform: translateY(-1px);
+    }
+    .match-item-btn.is-selected {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      box-shadow: 0 0 0 3px var(--tertiary);
+    }
+    .match-item-btn.is-paired {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .match-item-btn.is-correct {
+      background: var(--positive-container);
+      color: var(--on-primary-container);
+      box-shadow: 0 0 0 2px var(--positive);
+    }
+    .match-item-btn.is-wrong {
+      background: var(--error-container);
+      color: var(--on-error-container);
+      box-shadow: 0 0 0 2px var(--error);
+    }
+    .match-tag {
+      font-size: var(--label-size);
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    /* Ordering (Step Up/Down) Interaction */
+    .order-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .order-row {
+      background: var(--surface-paper);
+      border-radius: var(--rounded);
+      border: var(--border-soft);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .order-row.is-correct {
+      background: var(--positive-container);
+      color: var(--on-primary-container);
+      box-shadow: 0 0 0 2px var(--positive);
+    }
+    .order-row.is-wrong {
+      background: var(--error-container);
+      color: var(--on-error-container);
+      box-shadow: 0 0 0 2px var(--error);
+    }
+    .order-info {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      flex: 1 1 240px;
+    }
+    .order-num {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      white-space: nowrap;
+    }
+    .order-controls {
+      display: flex;
+      gap: var(--space-sm);
+    }
+    .move-btn {
+      min-width: 44px;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      border: var(--border-soft);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-weight: 700;
+      font-size: var(--label-size);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+    .move-btn:hover:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+    .move-btn:disabled {
+      opacity: 0.38;
+      cursor: not-allowed;
+    }
+
+    /* Community 5-Elements Diagram Interaction */
+    .diagram-stage {
+      background: var(--surface-paper);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      border: var(--border-dashed);
+      display: grid;
+      gap: var(--space-md);
+      position: relative;
+    }
+    .diagram-hub {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+      align-items: stretch;
+    }
+    .diagram-slot-core {
+      grid-column: 1 / -1;
+      max-width: 420px;
+      width: 100%;
+      justify-self: center;
+    }
+    .slot-btn {
+      min-height: 76px;
+      width: 100%;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 2px dashed var(--outline);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      cursor: pointer;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      transition: background-color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .slot-btn:hover {
+      background: var(--surface-container);
+    }
+    .slot-btn.is-target-active {
+      background: var(--tertiary-container);
+      box-shadow: 0 0 0 3px var(--tertiary);
+    }
+    .slot-btn.is-filled {
+      border-style: solid;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .slot-btn.is-correct {
+      border-style: solid;
+      background: var(--positive-container);
+      color: var(--on-primary-container);
+      box-shadow: 0 0 0 2px var(--positive);
+    }
+    .slot-btn.is-wrong {
+      border-style: solid;
+      background: var(--error-container);
+      color: var(--on-error-container);
+      box-shadow: 0 0 0 2px var(--error);
+    }
+    .slot-clue {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .slot-value {
+      font-weight: 700;
+      font-size: 1.05rem;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .word-bank {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding-top: var(--space-sm);
+      border-top: var(--border-soft);
+    }
+    .word-chip-btn {
+      min-width: 44px;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: var(--border-soft);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .word-chip-btn.is-selected {
+      background: var(--tertiary);
+      color: var(--on-primary);
+    }
+    .word-chip-btn:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+    }
+
+    /* 4-Option Quiz Cards */
+    .quiz-fieldset {
+      border: var(--border-soft);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      margin: 0;
+      background: var(--surface-paper);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .quiz-legend {
+      font-weight: 700;
+      font-size: 1.0625rem;
+      padding: 0 var(--space-xs);
+      color: var(--on-surface);
+      line-height: 1.5;
+    }
+    .options-list {
+      display: grid;
+      gap: var(--space-sm);
+      margin-top: var(--space-xs);
+    }
+    .option-btn {
+      min-height: 48px;
+      width: 100%;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--border-soft);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      line-height: 1.55;
+      transition: background-color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .option-btn:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+    .option-btn.is-chosen-correct {
+      background: var(--positive-container);
+      color: var(--on-primary-container);
+      box-shadow: 0 0 0 2px var(--positive);
+      font-weight: 700;
+    }
+    .option-btn.is-chosen-wrong {
+      background: var(--error-container);
+      color: var(--on-error-container);
+      box-shadow: 0 0 0 2px var(--error);
+      font-weight: 700;
+    }
+    .option-key {
+      font-family: var(--font-label);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    /* Feedback Banner (Icon + Text always together, never color alone) */
+    .feedback-box {
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      font-size: 1rem;
+      line-height: 1.6;
+    }
+    .feedback-box.is-success {
+      background: var(--positive-container);
+      color: var(--on-primary-container);
+      border-left: 5px solid var(--positive);
+    }
+    .feedback-box.is-error {
+      background: var(--error-container);
+      color: var(--on-error-container);
+      border-left: 5px solid var(--error);
+    }
+    .feedback-box.is-info {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border-left: 5px solid var(--tertiary);
+    }
+    .feedback-icon {
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    /* Group Discussion Checkoff */
+    .discussion-check-card {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .discussion-prompt {
+      font-weight: 700;
+      margin: 0;
+    }
+    .checkbox-label {
+      min-height: 48px;
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--surface-paper);
+      color: var(--on-surface);
+      border: var(--border-soft);
+      cursor: pointer;
+      font-weight: 700;
+    }
+    .checkbox-label input[type="checkbox"] {
+      width: 24px;
+      height: 24px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .checkbox-status-tag {
+      margin-left: auto;
+      font-size: var(--label-size);
+      padding: 2px var(--space-sm);
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+    }
+    .checkbox-label.is-checked .checkbox-status-tag {
+      background: var(--positive-container);
+      color: var(--on-primary-container);
+    }
+
+    /* Unit Footer Nav */
+    .unit-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding-top: var(--space-sm);
+      border-top: var(--border-soft);
+    }
+
+    /* Finale Self-Eval & Dashboard */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .summary-tile {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      border: var(--border-soft);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .summary-figure {
+      font-family: var(--font-headline);
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+    }
+    .review-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .review-row {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border: var(--border-soft);
+    }
+    .self-eval-row {
+      background: var(--surface-paper);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      border: var(--border-soft);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .self-eval-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .eval-pill-btn {
+      min-width: 44px;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: var(--border-soft);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-weight: 700;
+      font-size: var(--label-size);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .eval-pill-btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: transparent;
+    }
+    .notes-label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: var(--space-xs);
+    }
+    .notes-textarea {
+      width: 100%;
+      min-height: 96px;
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-paper);
+      color: var(--on-surface);
+      line-height: 1.6;
+      resize: vertical;
+    }
+
+    /* Footer */
+    .site-footer {
+      text-align: left;
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      padding: var(--space-md) 0;
+      border-top: var(--border-soft);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 780px) {
+      .hero-grid,
+      .unit-header,
+      .card-grid-asym,
+      .match-grid {
+        grid-template-columns: 1fr;
+      }
+      .diagram-hub {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .page-shell {
+        padding: var(--space-sm) var(--space-sm) var(--space-xl);
+        gap: var(--space-lg);
+      }
+      .hero-block,
+      .unit-section,
+      .task-box,
+      .almanac-nav {
+        padding: var(--space-md);
+      }
+      .quiz-fieldset {
+        padding: var(--space-md);
+      }
+    }
+
+    /* Reduced Motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">跳至主要學習內容</a>
+
+  <!-- Global Colored-Pencil SVG Filter Definitions (Decorative) -->
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute;">
+    <defs>
+      <filter id="pencil-sketch" x="-5%" y="-5%" width="110%" height="110%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="3" result="noise" seed="7"/>
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.6" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+      <pattern id="pencil-hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+        <line x1="0" y1="0" x2="0" y2="8" stroke="var(--outline-variant)" stroke-width="1.2" opacity="0.55"/>
+      </pattern>
+    </defs>
+  </svg>
+
+  <div class="page-shell">
+    <!-- Hero Header -->
+    <header class="hero-block">
+      <div class="hero-grid">
+        <div>
+          <p class="kicker">國中七年級公民與社會（第5–6課）｜自學與小組合作網站</p>
+          <h1>公民生活探索號：校園、社區與部落</h1>
+          <p class="hero-lede">
+            這是一趟約 <strong>80 分鐘</strong>的公民冒險！我們將從教室裡的權利與班會民主出發，走入社區鄰里與原住民族部落，學習用溝通、參與及行動改變生活。
+          </p>
+          <div class="meta-badges">
+            <span class="badge-pill is-warm">建議時間：80 分鐘</span>
+            <span class="badge-pill">學習型態：1–2 人小組合作</span>
+            <span class="badge-pill is-leaf">五大關卡互動練習</span>
+          </div>
+          <div class="privacy-banner" role="note">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true" style="flex-shrink:0;">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              <path d="m9 12 2 2 4-4"/>
+            </svg>
+            <span>隱私保護承諾：本網站<strong>不蒐集學生姓名、班級、座號等任何個人資料</strong>，所有練習進度僅保存於學習環境中供自我檢核。</span>
+          </div>
+        </div>
+
+        <!-- Cover Illustration: Colored-Pencil Adventure Map -->
+        <div class="sketch-frame">
+          <svg viewBox="0 0 360 250" width="360" height="250" role="img" aria-label="手繪彩色鉛筆冒險地圖插畫：以暖黃色虛線路徑串連起校園教室、社區住宅小田園與山林原住民族祖靈屋三大探索站，上方畫有指南針與太陽。">
+            <title>公民生活探索號手繪冒險地圖</title>
+            <g filter="url(#pencil-sketch)">
+              <!-- Parchment Map Base -->
+              <rect x="10" y="12" width="340" height="226" rx="18" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2"/>
+              <rect x="18" y="20" width="324" height="210" rx="14" fill="url(#pencil-hatch)" opacity="0.35"/>
+              <!-- Warm Sun & Sky Wash -->
+              <circle cx="305" cy="54" r="22" fill="var(--pencil-sun)" stroke="var(--data-2)" stroke-width="2"/>
+              <path d="M275 54h-10M305 24v-8M335 54h10M284 33l-7-7M326 33l7-7" stroke="var(--data-2)" stroke-width="2" stroke-linecap="round"/>
+              <!-- Hills & Mountains (Right: Tribe) -->
+              <path d="M190 198 Q245 105 330 168 L330 218 L190 218 Z" fill="var(--primary-container)" stroke="var(--data-1)" stroke-width="2"/>
+              <path d="M240 208 Q290 128 334 178 L334 218 L240 218 Z" fill="var(--surface-container)" stroke="var(--data-1)" stroke-width="1.8"/>
+              <!-- Adventure Dotted Path -->
+              <path d="M68 175 C115 190, 140 112, 185 130 C225 146, 240 175, 286 156" fill="none" stroke="var(--data-2)" stroke-width="3" stroke-dasharray="7 6" stroke-linecap="round"/>
+              <!-- Stop 1: School Building -->
+              <rect x="34" y="116" width="62" height="46" rx="5" fill="var(--pencil-terracotta-soft)" stroke="var(--data-3)" stroke-width="2"/>
+              <polygon points="28,118 65,92 102,118" fill="var(--data-3)" stroke="var(--on-surface)" stroke-width="1.8"/>
+              <rect x="57" y="138" width="16" height="24" rx="2" fill="var(--tertiary-container)" stroke="var(--on-surface)" stroke-width="1.6"/>
+              <circle cx="65" cy="107" r="5" fill="var(--surface-paper)" stroke="var(--on-surface)" stroke-width="1.5"/>
+              <!-- Stop 2: Community House & Garden -->
+              <rect x="148" y="96" width="58" height="42" rx="6" fill="var(--pencil-sky)" stroke="var(--data-4)" stroke-width="2"/>
+              <polygon points="142,98 177,74 212,98" fill="var(--data-4)" stroke="var(--on-surface)" stroke-width="1.8"/>
+              <rect x="160" y="112" width="14" height="12" rx="2" fill="var(--pencil-sun)" stroke="var(--on-surface)" stroke-width="1.4"/>
+              <circle cx="218" cy="126" r="11" fill="var(--data-1)" opacity="0.85"/>
+              <line x1="218" y1="134" x2="218" y2="148" stroke="var(--data-2)" stroke-width="2.5"/>
+              <!-- Stop 3: Indigenous Ancestral House & Giant Tree -->
+              <polygon points="256,142 285,112 314,142" fill="var(--tertiary-container)" stroke="var(--data-2)" stroke-width="2"/>
+              <rect x="262" y="142" width="46" height="32" rx="3" fill="var(--surface-paper)" stroke="var(--data-2)" stroke-width="2"/>
+              <path d="M285 150 L285 174 M276 156 L294 156" stroke="var(--data-3)" stroke-width="2.2" stroke-linecap="round"/>
+              <path d="M322 174 L322 132 M310 144 Q322 122 334 144" fill="var(--data-1)" stroke="var(--data-1)" stroke-width="2"/>
+              <!-- Compass Rose -->
+              <circle cx="56" cy="54" r="18" fill="var(--surface-paper)" stroke="var(--data-4)" stroke-width="1.8"/>
+              <polygon points="56,39 60,54 56,69 52,54" fill="var(--data-3)"/>
+              <polygon points="41,54 56,50 71,54 56,58" fill="var(--data-4)"/>
+            </g>
+          </svg>
+          <p class="sketch-caption">圖：校園出發 → 社區共好 → 山林部落永續航程圖</p>
+        </div>
+      </div>
+    </header>
+
+    <!-- Almanac Progress & Unit Navigation Strip -->
+    <nav class="almanac-nav" aria-label="探索進度與單元導航" id="top-nav">
+      <div class="almanac-top">
+        <div class="almanac-title">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"/>
+            <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/>
+          </svg>
+          <span>80 分鐘探索航程儀表板</span>
+        </div>
+        <div class="progress-bar-wrap">
+          <div class="progress-track" aria-hidden="true">
+            <div class="progress-fill" id="overall-progress-fill"></div>
+          </div>
+          <span class="progress-text" id="overall-progress-label" aria-live="polite">0 / 5 站完成（0%）</span>
+        </div>
+      </div>
+
+      <div class="almanac-steps">
+        <button type="button" class="step-nav-btn" id="nav-btn-u1" onclick="jumpToSection('unit-1')">
+          <span class="step-nav-code"><span>第 1 站｜20分</span><span id="nav-status-u1">未開始</span></span>
+          <span class="step-nav-name">校園權利與責任</span>
+        </button>
+        <button type="button" class="step-nav-btn" id="nav-btn-u2" onclick="jumpToSection('unit-2')">
+          <span class="step-nav-code"><span>第 2 站｜20分</span><span id="nav-status-u2">未開始</span></span>
+          <span class="step-nav-name">班會與學生自治</span>
+        </button>
+        <button type="button" class="step-nav-btn" id="nav-btn-u3" onclick="jumpToSection('unit-3')">
+          <span class="step-nav-code"><span>第 3 站｜15分</span><span id="nav-status-u3">未開始</span></span>
+          <span class="step-nav-name">社區意識與參與</span>
+        </button>
+        <button type="button" class="step-nav-btn" id="nav-btn-u4" onclick="jumpToSection('unit-4')">
+          <span class="step-nav-code"><span>第 4 站｜15分</span><span id="nav-status-u4">未開始</span></span>
+          <span class="step-nav-name">部落意義與永續</span>
+        </button>
+        <button type="button" class="step-nav-btn" id="nav-btn-finale" onclick="jumpToSection('unit-finale')">
+          <span class="step-nav-code"><span>終點站｜10分</span><span id="nav-status-finale">未開始</span></span>
+          <span class="step-nav-name">跨單元檢核自評</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Global Polite Screen-Reader Live Region -->
+    <div id="a11y-announcer" class="sr-only" aria-live="polite"></div>
+
+    <main id="main-content" style="display: grid; gap: var(--space-xl);">
+
+      <!-- ==================== UNIT 1 ==================== -->
+      <section class="unit-section" id="unit-1" aria-labelledby="u1-heading" tabindex="-1">
+        <div class="unit-header">
+          <div>
+            <span class="unit-time-tag">第 1 站（第5課 5-1）｜建議 20 分鐘</span>
+            <h2 id="u1-heading">認識權利與尊重責任：在校園裡畫出保護彼此的界線</h2>
+            <p>學校是除家庭外最重要的學習場所，我們透過課程與生活學會適應社會、解決問題。在學校裡，法律保障我們享有四大權利，但同時也必須尊重他人的權利。</p>
+          </div>
+          <div class="sketch-frame">
+            <svg viewBox="0 0 260 175" width="260" height="175" role="img" aria-label="手繪彩色鉛筆校園情境插畫：左方學生在教室舉手發問學習，右方為整齊關閉的個人置物櫃，象徵學習權與隱私權的互相尊重。">
+              <title>校園學習與置物櫃隱私插畫</title>
+              <g filter="url(#pencil-sketch)">
+                <rect x="8" y="8" width="244" height="159" rx="12" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.8"/>
+                <!-- Blackboard -->
+                <rect x="22" y="22" width="112" height="58" rx="4" fill="var(--data-1)" stroke="var(--data-2)" stroke-width="2.5"/>
+                <line x1="36" y1="42" x2="112" y2="42" stroke="var(--surface-paper)" stroke-width="2.5" stroke-linecap="round"/>
+                <line x1="36" y1="56" x2="92" y2="56" stroke="var(--tertiary-container)" stroke-width="2.5" stroke-linecap="round"/>
+                <!-- Student at Desk -->
+                <circle cx="76" cy="108" r="14" fill="var(--pencil-sun)" stroke="var(--on-surface)" stroke-width="1.8"/>
+                <path d="M58 148 Q76 124 94 148" fill="var(--data-4)" stroke="var(--on-surface)" stroke-width="1.8"/>
+                <path d="M92 128 L104 98" stroke="var(--on-surface)" stroke-width="2.2" stroke-linecap="round"/>
+                <rect x="46" y="138" width="60" height="14" rx="3" fill="var(--tertiary-container)" stroke="var(--data-2)" stroke-width="1.8"/>
+                <!-- Lockers (Privacy) -->
+                <rect x="156" y="34" width="80" height="114" rx="5" fill="var(--pencil-sky)" stroke="var(--data-4)" stroke-width="2"/>
+                <line x1="196" y1="34" x2="196" y2="148" stroke="var(--data-4)" stroke-width="1.8"/>
+                <line x1="156" y1="90" x2="236" y2="90" stroke="var(--data-4)" stroke-width="1.8"/>
+                <circle cx="187" cy="64" r="3" fill="var(--data-3)"/>
+                <circle cx="227" cy="64" r="3" fill="var(--data-3)"/>
+                <circle cx="187" cy="118" r="3" fill="var(--data-3)"/>
+                <circle cx="227" cy="118" r="3" fill="var(--data-3)"/>
+              </g>
+            </svg>
+            <p class="sketch-caption">守住彼此的學習空間與置物櫃隱私</p>
+          </div>
+        </div>
+
+        <div class="card-grid-asym">
+          <div class="card">
+            <h3>校園四大權利與對應責任</h3>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">生活面向</th>
+                    <th scope="col">我們擁有的權利</th>
+                    <th scope="col">應盡的尊重責任</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>學習方面</strong></td>
+                    <td>受教權與學習權（《憲法》第21條規定受國民教育是權利也是義務，如停課期間提供線上學習平臺）。</td>
+                    <td>尊重同學學習權，不在課堂嬉鬧干擾他人學習。</td>
+                  </tr>
+                  <tr>
+                    <td><strong>財產方面</strong></td>
+                    <td>自由使用自己的物品；若物品妨害教學或安全，教師依法可暫時保管並通知家長領回，除違法或違禁品外不得任意沒收。</td>
+                    <td>不得未經同意而擅自使用、拿取或破壞他人財物。</td>
+                  </tr>
+                  <tr>
+                    <td><strong>身體自主方面</strong></td>
+                    <td>《教育基本法》第8條保障身心不受體罰或任何形式傷害（包含肢體、言語、關係、性及網路等校園霸凌）。</td>
+                    <td>不侵害他人身心，不以「只是開玩笑」為理由傷害或排擠同學。</td>
+                  </tr>
+                  <tr>
+                    <td><strong>名譽和隱私方面</strong></td>
+                    <td>《民法》第195條保障人格權，擁有名譽及保有個人隱私空間的權利（未成年同樣受法律保障）。</td>
+                    <td>不在任何場合（含網路）辱罵或散布不實謠言，也不任意翻動他人書包或置物櫃。</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card is-leaf-highlight">
+            <h3>權利救濟與核心原則</h3>
+            <p><strong>1. 權利與責任的雙向性：</strong>《兒童權利公約》強調維護兒少最佳利益。唯有每個人都盡到尊重他人權利的責任，自己的權利才能獲得真正保障。</p>
+            <p><strong>2. 校園安全檢查與隱私界線：</strong>同學間不可任意翻動書包；學校僅在法定特定危害生命安全情形下，依規定程序會同陪同人員並全程錄影，方得進行必要安全檢查。</p>
+            <p><strong>3. 權益受損怎麼辦？</strong>若學生權益因學校不當懲處或決議而受損，可依法向<strong>「學生申訴評議委員會」</strong>以書面提出申訴；若對評議結果不服，還可提出再申訴（以一次為限）。</p>
+          </div>
+        </div>
+
+        <!-- Interactive 1A: Click Matching -->
+        <div class="task-box" aria-labelledby="u1-match-title">
+          <div class="task-header">
+            <h3 id="u1-match-title" style="margin:0;">任務 1A｜點擊配對：校園情境與尊重他人責任</h3>
+            <span class="task-badge" id="u1-match-badge">請先點左側情境，再點右側責任</span>
+          </div>
+          <p id="u1-match-instruction">操作說明：請點選左側「權利面向與情境」，再點選右側對應的「同學應盡責任」完成 4 組配對。完成後按「檢查配對結果」。</p>
+          <div class="match-grid" id="u1-match-area"></div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary" onclick="checkMatching('u1')">檢查配對結果</button>
+            <button type="button" class="btn btn-secondary" onclick="resetMatching('u1')">清除重配（再試一次）</button>
+          </div>
+          <div id="u1-match-feedback" aria-live="polite"></div>
+        </div>
+
+        <!-- Interactive 1B: 4-Option Scenarios -->
+        <div class="task-box" aria-labelledby="u1-quiz-title">
+          <div class="task-header">
+            <h3 id="u1-quiz-title" style="margin:0;">任務 1B｜情境四選一：雙向權利義務判斷</h3>
+            <span class="task-badge">即時回饋與解析</span>
+          </div>
+          <div id="u1-quiz-container" style="display:grid; gap: var(--space-md);"></div>
+        </div>
+
+        <!-- Group Discussion Checkoff -->
+        <div class="discussion-check-card">
+          <p class="discussion-prompt">1–2 人小組討論時刻：請和夥伴輪流分享一件你在校園裡見過或聽過「讓人覺得不太舒服」的行為，說說它影響了誰的哪一項權利？如果是你，會怎麼維護對方的權利？</p>
+          <label class="checkbox-label" id="u1-disc-label" for="u1-disc-check">
+            <input type="checkbox" id="u1-disc-check" onchange="toggleDiscussion('u1', this.checked)">
+            <span>我們已完成第 1 站小組討論並確認權利與責任的雙向關係</span>
+            <span class="checkbox-status-tag" id="u1-disc-status">尚未確認</span>
+          </label>
+        </div>
+
+        <div class="unit-footer">
+          <button type="button" class="btn btn-secondary" onclick="jumpToSection('top-nav')">回到進度導航</button>
+          <button type="button" class="btn btn-primary" onclick="jumpToSection('unit-2')">前往第 2 站：班會與學生自治</button>
+        </div>
+      </section>
+
+      <!-- ==================== UNIT 2 ==================== -->
+      <section class="unit-section" id="unit-2" aria-labelledby="u2-heading" tabindex="-1">
+        <div class="unit-header">
+          <div>
+            <span class="unit-time-tag">第 2 站（第5課 5-2）｜建議 20 分鐘</span>
+            <h2 id="u2-heading">從表達意見到民主決策：掌握班會流程與自治界線</h2>
+            <p>依據聯合國《兒童權利公約》，兒少有表達意見與參與的權利。當校園發生影響大家的公共事務（如飲水機排隊、營養午餐菜色或班規）時，學生可透過自治會議理性討論並形成共識。</p>
+          </div>
+          <div class="sketch-frame">
+            <svg viewBox="0 0 260 175" width="260" height="175" role="img" aria-label="手繪彩色鉛筆班會情境插畫：講臺上主席公正主持會議，黑板寫著班會提案，臺下同學舉手參與討論並準備投票表決。">
+              <title>教室模擬班會與民主討論插畫</title>
+              <g filter="url(#pencil-sketch)">
+                <rect x="8" y="8" width="244" height="159" rx="12" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.8"/>
+                <!-- Podium & Chair -->
+                <rect x="92" y="68" width="76" height="44" rx="5" fill="var(--tertiary-container)" stroke="var(--data-2)" stroke-width="2"/>
+                <circle cx="130" cy="46" r="14" fill="var(--pencil-sun)" stroke="var(--on-surface)" stroke-width="1.8"/>
+                <path d="M114 68 Q130 56 146 68" fill="var(--data-1)" stroke="var(--on-surface)" stroke-width="1.8"/>
+                <!-- Ballot Box on Desk -->
+                <rect x="115" y="76" width="30" height="24" rx="3" fill="var(--surface-paper)" stroke="var(--data-4)" stroke-width="1.8"/>
+                <line x1="122" y1="82" x2="138" y2="82" stroke="var(--on-surface)" stroke-width="2"/>
+                <!-- Raising Hands Students -->
+                <circle cx="48" cy="126" r="12" fill="var(--pencil-terracotta-soft)" stroke="var(--on-surface)" stroke-width="1.8"/>
+                <path d="M34 156 Q48 138 62 156" fill="var(--data-3)" stroke="var(--on-surface)" stroke-width="1.6"/>
+                <line x1="60" y1="138" x2="68" y2="108" stroke="var(--on-surface)" stroke-width="2.4" stroke-linecap="round"/>
+                <circle cx="212" cy="126" r="12" fill="var(--pencil-sky)" stroke="var(--on-surface)" stroke-width="1.8"/>
+                <path d="M198 156 Q212 138 226 156" fill="var(--data-4)" stroke="var(--on-surface)" stroke-width="1.6"/>
+                <line x1="200" y1="138" x2="192" y2="108" stroke="var(--on-surface)" stroke-width="2.4" stroke-linecap="round"/>
+              </g>
+            </svg>
+            <p class="sketch-caption">透過問卷、訪談與班會討論凝聚共識</p>
+          </div>
+        </div>
+
+        <!-- 3 Steps & Majority Rule Limits -->
+        <div class="card-grid-asym">
+          <div class="card">
+            <h3>參與校園公共事務三步驟與班會分工</h3>
+            <ol class="clean-list">
+              <li><strong>釐清校園公共事務的範圍：</strong>依影響對象決定參與者。例如「班規」由該班學生決定；「營養午餐菜色」與全校相關，可透過選舉學生代表參與討論。</li>
+              <li><strong>深入了解公共事務的內容：</strong>透過尋求專業建議、<strong>問卷調查</strong>與<strong>訪談</strong>蒐集正反面資訊（例如桃園大溪高中陳嘉緯同學透過問卷調查與公開說明，推動校車配合不上第八節的學生調整發車時程）。</li>
+              <li><strong>藉由學生自治形成決定：</strong>須遵守法令、校規與社會規範，依「<strong>成立自治組織</strong>（班會、班聯會）→ <strong>訂定自治規範</strong>（班級公約）→ <strong>推展自治活動</strong>」運作。</li>
+            </ol>
+            <div class="table-wrap" style="margin-top: var(--space-md);">
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">常見議事對比</th>
+                    <th scope="col">重點區別</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>提案 vs. 動議</strong></td>
+                    <td><strong>提案</strong>是開會<strong>前</strong>以<strong>書面</strong>提出，須 1 人以上「附署」；<strong>動議</strong>是開會<strong>中</strong>以<strong>口頭</strong>提出，須 1 人以上「附議」。</td>
+                  </tr>
+                  <tr>
+                    <td><strong>權宜問題 vs. 秩序問題</strong></td>
+                    <td><strong>權宜問題</strong>指議場偶發緊急事件影響全體或個人權益（如太吵聽不清發言），<strong>順序最優先</strong>；<strong>秩序問題</strong>指議事程序錯誤或發言離題，請求主席糾正。兩者皆可中斷發言，不須附議由主席裁決。</td>
+                  </tr>
+                  <tr>
+                    <td><strong>主席與導師角色</strong></td>
+                    <td><strong>主席</strong>主持會議、維持秩序，立場公正中立（原則不參與發言與表決，可否同數時方得加入決定）；<strong>導師</strong>提示會議規則，討論時不提供意見也不表決。</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card is-leaf-highlight">
+            <h3>民主的核心：多數尊重少數，而非多數暴力</h3>
+            <p><strong>會議兩大原則：</strong>討論時應實踐「<strong>多數尊重少數</strong>（少數意見不應被忽略，以免衍生衝突）」及「<strong>少數服從多數</strong>（經充分討論表決後的決議，每人都有遵守的責任）」，並堅持以<strong>非暴力</strong>溝通取代對立。</p>
+            <p><strong>哪些事情「不能」用多數決表決？</strong></p>
+            <ul class="clean-list">
+              <li>客觀存在的事實、自然界法則或科學已證實的事實（不能表決太陽繞著地球轉）。</li>
+              <li>純屬個人而與他人或公眾無關的私事。</li>
+              <li>以多數決來廢除多數決原則。</li>
+              <li><strong>限制或剝奪少數人的基本權利</strong>（如表決某位同學不能吃營養午餐雞腿），或<strong>不當增加特定人責任 / 違反法律義務</strong>（如表決全班要不要上學、指定少數人固定倒垃圾）。</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Interactive 2A: Ordering with Up/Down Buttons -->
+        <div class="task-box" aria-labelledby="u2-order-title">
+          <div class="task-header">
+            <h3 id="u2-order-title" style="margin:0;">任務 2A｜步驟排序：班會標準程序大排隊</h3>
+            <span class="task-badge">使用「上移／下移」按鈕排列順序</span>
+          </div>
+          <p>操作說明：請依據內政部《會議規範》與課本班會流程，點擊每張流程卡右側的「↑ 上移」或「↓ 下移」按鈕，將 5 個步驟從第 1 步排到第 5 步，再按「檢查班會流程順序」。</p>
+          <ol class="order-list" id="u2-order-list"></ol>
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary" onclick="checkOrdering()">檢查班會流程順序</button>
+            <button type="button" class="btn btn-secondary" onclick="resetOrdering()">重新打亂（再試一次）</button>
+          </div>
+          <div id="u2-order-feedback" aria-live="polite"></div>
+        </div>
+
+        <!-- Interactive 2B: 4-Option Scenarios -->
+        <div class="task-box" aria-labelledby="u2-quiz-title">
+          <div class="task-header">
+            <h3 id="u2-quiz-title" style="margin:0;">任務 2B｜情境四選一：議事規則與自治界線</h3>
+            <span class="task-badge">歷屆會考與課堂實戰</span>
+          </div>
+          <div id="u2-quiz-container" style="display:grid; gap: var(--space-md);"></div>
+        </div>
+
+        <!-- Group Discussion Checkoff -->
+        <div class="discussion-check-card">
+          <p class="discussion-prompt">1–2 人小組討論時刻：跟夥伴一起分辨「開會前書面附署的提案」與「開會中口頭附議的動議」有何不同？並舉出一個「就算全班舉手也不可以用多數決決定」的例子！</p>
+          <label class="checkbox-label" id="u2-disc-label" for="u2-disc-check">
+            <input type="checkbox" id="u2-disc-check" onchange="toggleDiscussion('u2', this.checked)">
+            <span>我們已完成第 2 站小組討論並確認民主表決的界線</span>
+            <span class="checkbox-status-tag" id="u2-disc-status">尚未確認</span>
+          </label>
+        </div>
+
+        <div class="unit-footer">
+          <button type="button" class="btn btn-secondary" onclick="jumpToSection('unit-1')">返回第 1 站</button>
+          <button type="button" class="btn btn-primary" onclick="jumpToSection('unit-3')">前往第 3 站：社區意識與參與</button>
+        </div>
+      </section>
+
+      <!-- ==================== UNIT 3 ==================== -->
+      <section class="unit-section" id="unit-3" aria-labelledby="u3-heading" tabindex="-1">
+        <div class="unit-header">
+          <div>
+            <span class="unit-time-tag">第 3 站（第6課 6-1）｜建議 15 分鐘</span>
+            <h2 id="u3-heading">以「經營自己家」的心情投入：認識社區五要素與共同參與</h2>
+            <p>社區是居住在同一區域範圍的一群人，因彼此往來接觸、生活息息相關而自然形成的公共生活領域（大小不一，沒有明確界線）。居民的主動投入，是讓社區永續發展的關鍵。</p>
+          </div>
+          <div class="sketch-frame">
+            <svg viewBox="0 0 260 175" width="260" height="175" role="img" aria-label="手繪彩色鉛筆社區共好插畫：居民一同在社區頂樓照顧綠色小田園蔬菜，旁邊貼著社區報與老幼共學青銀夥房看板。">
+              <title>社區頂樓小田園與居民共學插畫</title>
+              <g filter="url(#pencil-sketch)">
+                <rect x="8" y="8" width="244" height="159" rx="12" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.8"/>
+                <!-- Community Building & Rooftop Garden -->
+                <rect x="28" y="76" width="122" height="76" rx="6" fill="var(--pencil-sun)" stroke="var(--data-2)" stroke-width="2"/>
+                <rect x="44" y="96" width="26" height="24" rx="3" fill="var(--surface-paper)" stroke="var(--data-4)" stroke-width="1.6"/>
+                <rect x="84" y="96" width="26" height="24" rx="3" fill="var(--surface-paper)" stroke="var(--data-4)" stroke-width="1.6"/>
+                <!-- Rooftop Soil & Plants -->
+                <rect x="24" y="64" width="130" height="14" rx="4" fill="var(--data-2)" stroke="var(--on-surface)" stroke-width="1.5"/>
+                <path d="M46 64 Q42 46 54 44 Q58 56 46 64" fill="var(--data-1)"/>
+                <path d="M76 64 Q72 42 86 40 Q90 54 76 64" fill="var(--data-1)"/>
+                <path d="M108 64 Q104 46 118 44 Q122 56 108 64" fill="var(--data-1)"/>
+                <!-- Neighbors Helping -->
+                <circle cx="192" cy="86" r="13" fill="var(--pencil-terracotta-soft)" stroke="var(--on-surface)" stroke-width="1.8"/>
+                <path d="M174 148 Q192 106 210 148" fill="var(--data-1)" stroke="var(--on-surface)" stroke-width="1.8"/>
+                <circle cx="222" cy="100" r="10" fill="var(--pencil-sky)" stroke="var(--on-surface)" stroke-width="1.8"/>
+                <path d="M208 148 Q222 118 236 148" fill="var(--data-3)" stroke="var(--on-surface)" stroke-width="1.8"/>
+              </g>
+            </svg>
+            <p class="sketch-caption">耕耘社區家園，連結跨世代互助情感</p>
+          </div>
+        </div>
+
+        <div class="card-grid-asym">
+          <div class="card is-leaf-highlight">
+            <h3>為什麼「社區意識」是最關鍵的要素？</h3>
+            <p>當居民面對共同問題或需要時，產生「休戚與共」、「我是這裡的一分子」的認同感與歸屬感，這就是<strong>社區意識</strong>。有了社區意識，大家才不會「自掃門前雪」，而願意以「經營自己家」的態度參與社區。</p>
+            <p><strong>社區參與帶來的正向改變：</strong>培養<strong>利他精神</strong>、增進<strong>處理公共事務的能力</strong>、<strong>改善生活與環境品質</strong>，打造永續社區。</p>
+            <ul class="clean-list">
+              <li><strong>社區報與地圖：</strong>新竹育英社區繪製社區地圖、苗栗溪洲社區編印《溪洲社區報》凝聚歸屬感。</li>
+              <li><strong>生態文化與空間活化：</strong>高雄美濃以「黃蝶祭」守護生態、將紙傘融入文化創意，並把廢棄菸葉輔導站活化為老幼共學的「青銀夥房」學堂。</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3>社區衝突調解：〈菸味擾鄰，管到家裡？〉</h3>
+            <p><strong>生活難題：</strong>某社區 6 樓住戶在家抽菸，菸味飄散至 7 樓影響幼兒健康。6 樓主張居家抽菸自由，7 樓主張呼吸健康權，雙方發生爭執。</p>
+            <p><strong>公民思辨：</strong>這不只是私人事務！因為二手菸飄散影響到其他住戶，已屬於<strong>社區公共事務</strong>的範疇。</p>
+            <p><strong>社區組織如何協助？</strong>社區管理委員會（社區組織）應扮演溝通橋梁，邀集住戶召開會議，以非暴力理性討論制定社區規範、設置通風或吸菸專區，在尊重彼此權利下共尋雙贏。</p>
+          </div>
+        </div>
+
+        <!-- Interactive 3A: Community 5 Elements Concept Diagram -->
+        <div class="task-box" aria-labelledby="u3-diagram-title">
+          <div class="task-header">
+            <h3 id="u3-diagram-title" style="margin:0;">任務 3A｜社區五要素「文轉圖」填圖挑戰</h3>
+            <span class="task-badge" id="u3-diagram-badge">點擊下方詞卡，填入對應概念位置</span>
+          </div>
+          <p>操作說明：請點選下方詞庫中的任一個社區要素，再點選概念圖上對應的空位按鈕（提示：若要更改，直接點選已填入的空位即可退回詞庫）。全部填入後按「檢查社區五要素關聯圖」。</p>
+
+          <div class="diagram-stage">
+            <!-- Decorative Connector Lines (SVG) -->
+            <div class="diagram-hub" id="u3-diagram-slots"></div>
+            <div class="word-bank" id="u3-word-bank" aria-label="社區五要素詞庫"></div>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary" onclick="checkDiagram()">檢查社區五要素關聯圖</button>
+            <button type="button" class="btn btn-secondary" onclick="resetDiagram()">清空重填（再試一次）</button>
+          </div>
+          <div id="u3-diagram-feedback" aria-live="polite"></div>
+        </div>
+
+        <!-- Interactive 3B: 4-Option Scenarios -->
+        <div class="task-box" aria-labelledby="u3-quiz-title">
+          <div class="task-header">
+            <h3 id="u3-quiz-title" style="margin:0;">任務 3B｜情境四選一：社區參與與衝突解決</h3>
+            <span class="task-badge">從生活案例學素養</span>
+          </div>
+          <div id="u3-quiz-container" style="display:grid; gap: var(--space-md);"></div>
+        </div>
+
+        <!-- Group Discussion Checkoff -->
+        <div class="discussion-check-card">
+          <p class="discussion-prompt">1–2 人小組討論時刻：說說看你居住的社區（或學校周邊）曾經舉辦過什麼活動，或有什麼可以改善的環境問題？如果居民都「自掃門前雪」，最後會發生什麼事？</p>
+          <label class="checkbox-label" id="u3-disc-label" for="u3-disc-check">
+            <input type="checkbox" id="u3-disc-check" onchange="toggleDiscussion('u3', this.checked)">
+            <span>我們已完成第 3 站小組討論並認識社區意識的重要性</span>
+            <span class="checkbox-status-tag" id="u3-disc-status">尚未確認</span>
+          </label>
+        </div>
+
+        <div class="unit-footer">
+          <button type="button" class="btn btn-secondary" onclick="jumpToSection('unit-2')">返回第 2 站</button>
+          <button type="button" class="btn btn-primary" onclick="jumpToSection('unit-4')">前往第 4 站：部落意義與永續</button>
+        </div>
+      </section>
+
+      <!-- ==================== UNIT 4 ==================== -->
+      <section class="unit-section" id="unit-4" aria-labelledby="u4-heading" tabindex="-1">
+        <div class="unit-header">
+          <div>
+            <span class="unit-time-tag">第 4 站（第6課 6-2 &amp; 6-3）｜建議 15 分鐘</span>
+            <h2 id="u4-heading">土地、文化與自治的根基：探索原住民族部落的韌性與未來</h2>
+            <p>部落不只是地理上的聚落！依《原住民族基本法》規定，部落是指原住民於原住民族地區一定區域內，依其傳統規範共同生活結合而成的團體（目前全臺共有 <strong>16 族、739 個部落</strong>），經中央主管機關核定後具「公法人」地位，是原住民族自治的基礎。</p>
+          </div>
+          <div class="sketch-frame">
+            <svg viewBox="0 0 260 175" width="260" height="175" role="img" aria-label="手繪彩色鉛筆原住民族部落插畫：山林巨木環繞著具有傳統圖騰的祖靈屋與小米穗，象徵部落與土地、信仰、文化傳承的緊密連結。">
+              <title>原住民族部落祖靈屋與山林巨木插畫</title>
+              <g filter="url(#pencil-sketch)">
+                <rect x="8" y="8" width="244" height="159" rx="12" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.8"/>
+                <!-- Mountain Ridge -->
+                <path d="M12 132 Q78 52 146 112 Q200 62 248 124 L248 160 L12 160 Z" fill="var(--primary-container)" stroke="var(--data-1)" stroke-width="1.8"/>
+                <!-- Ancestral House -->
+                <polygon points="74,98 128,54 182,98" fill="var(--data-3)" stroke="var(--on-surface)" stroke-width="2"/>
+                <rect x="84" y="98" width="88" height="52" rx="3" fill="var(--tertiary-container)" stroke="var(--data-2)" stroke-width="2"/>
+                <!-- Totem Carving Pillar -->
+                <rect x="120" y="106" width="16" height="44" fill="var(--surface-paper)" stroke="var(--data-2)" stroke-width="1.6"/>
+                <circle cx="128" cy="118" r="4" fill="var(--data-3)"/>
+                <polygon points="123,132 128,125 133,132" fill="var(--data-1)"/>
+                <!-- Giant Trees -->
+                <path d="M44 150 L44 88 M30 106 Q44 74 58 106 M34 122 Q44 96 54 122" fill="var(--data-1)" stroke="var(--data-1)" stroke-width="2"/>
+                <path d="M214 150 L214 82 M198 104 Q214 68 230 104 M202 122 Q214 94 226 122" fill="var(--data-1)" stroke="var(--data-1)" stroke-width="2"/>
+                <!-- Millet -->
+                <path d="M192 150 Q192 126 184 116" fill="none" stroke="var(--data-2)" stroke-width="2.2"/>
+                <ellipse cx="183" cy="116" rx="4" ry="8" transform="rotate(-20 183 116)" fill="var(--tertiary)"/>
+              </g>
+            </svg>
+            <p class="sketch-caption">融合信仰、政治、生產與文化傳承的複合體</p>
+          </div>
+        </div>
+
+        <div class="card-grid-2">
+          <div class="card">
+            <h3>部落的四大重要性（複合式概念）</h3>
+            <ul class="clean-list">
+              <li><strong>1. 傳統信仰重心：</strong>相信祖先將化為祖靈庇佑子孫，並敬畏祖先訓示。例如<strong>排灣族土坂部落的祖靈屋</strong>凝聚向心力，並對族人產生約束規範；阿美族太巴塱部落亦以祖靈屋與祭祀廣場維繫信仰。</li>
+              <li><strong>2. 基本政治組織：</strong>依各族文化產生領袖（排灣族、魯凱族頭目為家族世襲；阿美族由長老推選或族人選出大頭目），近年多透過召開<strong>部落會議</strong>（如武界部落）議決重大公共事務。</li>
+              <li><strong>3. 生產分配中心：</strong>相信人類是自然的一部分，發展出<strong>共工互助</strong>與資源共享，並兼顧生態永續（例如<strong>太魯閣族</strong>共同狩獵時「不打幼獸」、獵物共同平分）。</li>
+              <li><strong>4. 語言文化傳承：</strong>透過族語傳承歷史與認同，例如<strong>布農族</strong>以族語獻唱祈禱小米豐收的「八部合音」，展現對大自然的崇敬與團結。</li>
+            </ul>
+          </div>
+
+          <div class="card is-leaf-highlight">
+            <h3>部落的挑戰與雙軌因應之道</h3>
+            <p>過去國家政策曾限制原住民族傳統領域與生活方式，導致部落面臨人口外流與語言文化斷層危機。部落透過「自主參與」與「要求政府回應」雙軌並進：</p>
+            <p><strong>軌跡一｜以部落參與化解危機：</strong></p>
+            <ul class="clean-list">
+              <li><strong>社會運動爭取權益：</strong>發起<strong>「還我土地」運動</strong>（如巫師燒狼煙稟告祖靈訴求土地正義）及正名運動。</li>
+              <li><strong>推動部落永續發展：</strong>新竹<strong>司馬庫斯部落</strong>藉由部落議會共管巨木群生態旅遊與水蜜桃直銷，並自建「泰雅爾學校」留住文化命脈；屏東<strong>高士部落</strong>透過青年洄游、旅遊金工工藝與五年祭慶典延續傳承。</li>
+            </ul>
+            <p style="margin-top: var(--space-sm);"><strong>軌跡二｜政府回應訴求的四大里程碑：</strong></p>
+            <ul class="clean-list">
+              <li><strong>正名為「原住民族」：</strong>民國83年將帶歧視意涵的「山胞」正名，並定 8 月 1 日為「原住民族日」。</li>
+              <li><strong>設立專責機構：</strong>成立行政院<strong>原住民族委員會</strong>。</li>
+              <li><strong>制定《原住民族基本法》：</strong>確認原住民族<strong>自治權</strong>與部落公法人地位；政府或私人欲利用原住民族資源，須與原住民族或部落諮商。</li>
+              <li><strong>制定《國家語言發展法》：</strong>保障各固有族群語言（含原住民族語）得以保存與復興。</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Interactive 4A: Click Matching -->
+        <div class="task-box" aria-labelledby="u4-match-title">
+          <div class="task-header">
+            <h3 id="u4-match-title" style="margin:0;">任務 4A｜點擊配對：部落核心意義與案例／法制配對</h3>
+            <span class="task-badge" id="u4-match-badge">請先點左側案例，再點右側核心概念</span>
+          </div>
+          <p>操作說明：請點選左側的部落實例或法律規定，再點選右側對應的部落重要性或法制保障，完成 4 組配對後按「檢查配對結果」。</p>
+          <div class="match-grid" id="u4-match-area"></div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary" onclick="checkMatching('u4')">檢查配對結果</button>
+            <button type="button" class="btn btn-secondary" onclick="resetMatching('u4')">清除重配（再試一次）</button>
+          </div>
+          <div id="u4-match-feedback" aria-live="polite"></div>
+        </div>
+
+        <!-- Interactive 4B: 4-Option Scenarios -->
+        <div class="task-box" aria-labelledby="u4-quiz-title">
+          <div class="task-header">
+            <h3 id="u4-quiz-title" style="margin:0;">任務 4B｜情境四選一：部落解密與法規辨析</h3>
+            <span class="task-badge">破除單一地理刻板印象</span>
+          </div>
+          <div id="u4-quiz-container" style="display:grid; gap: var(--space-md);"></div>
+        </div>
+
+        <!-- Group Discussion Checkoff -->
+        <div class="discussion-check-card">
+          <p class="discussion-prompt">1–2 人小組討論時刻：學完第 3 站「社區」與第 4 站「部落」後，請和夥伴比較看看，兩者都需要成員的認同感嗎？部落和一般社區又有什麼特別不一樣的文化與法制連結？</p>
+          <label class="checkbox-label" id="u4-disc-label" for="u4-disc-check">
+            <input type="checkbox" id="u4-disc-check" onchange="toggleDiscussion('u4', this.checked)">
+            <span>我們已完成第 4 站小組討論並認識部落的多元意義</span>
+            <span class="checkbox-status-tag" id="u4-disc-status">尚未確認</span>
+          </label>
+        </div>
+
+        <div class="unit-footer">
+          <button type="button" class="btn btn-secondary" onclick="jumpToSection('unit-3')">返回第 3 站</button>
+          <button type="button" class="btn btn-primary" onclick="jumpToSection('unit-finale')">前往終點站：跨單元總檢核與自評</button>
+        </div>
+      </section>
+
+      <!-- ==================== FINALE ==================== -->
+      <section class="unit-section" id="unit-finale" aria-labelledby="finale-heading" tabindex="-1">
+        <div class="unit-header" style="grid-template-columns: 1fr;">
+          <div>
+            <span class="unit-time-tag">終點站（跨單元統整）｜建議 10 分鐘</span>
+            <h2 id="finale-heading">航程總檢核與自我評量：成為有溫度、懂參與的公民</h2>
+            <p>恭喜航行至終點站！請完成以下 4 題跨單元總檢核題，檢視自己是否已經釐清常見迷思（提案與動議、權宜與秩序問題、多數決界線、部落法規區分），並填寫自我評量與返回複習需要加強的站別。</p>
+          </div>
+        </div>
+
+        <!-- Cross-unit Total Check -->
+        <div class="task-box" aria-labelledby="finale-quiz-title">
+          <div class="task-header">
+            <h3 id="finale-quiz-title" style="margin:0;">跨單元總檢核挑戰（4 題）</h3>
+            <span class="task-badge" id="finale-score-badge">已作答 0 / 4 題</span>
+          </div>
+          <div id="finale-quiz-container" style="display:grid; gap: var(--space-md);"></div>
+        </div>
+
+        <!-- Live Learning Dashboard & Review Links -->
+        <div class="card is-interactive-panel">
+          <h3>學習進度總覽與返回複習站</h3>
+          <div class="summary-grid" style="margin-bottom: var(--space-md);">
+            <div class="summary-tile">
+              <span class="kicker" style="margin:0;">已完成探索站</span>
+              <span class="summary-figure" id="sum-units">0 / 5 站</span>
+              <span>包含 4 大單元與終點站檢核</span>
+            </div>
+            <div class="summary-tile">
+              <span class="kicker" style="margin:0;">情境選擇題答對率</span>
+              <span class="summary-figure" id="sum-quiz">0 / 12 題</span>
+              <span>全站共 8 題單元題＋4 題總檢核</span>
+            </div>
+            <div class="summary-tile">
+              <span class="kicker" style="margin:0;">小組討論確認</span>
+              <span class="summary-figure" id="sum-disc">0 / 4 次</span>
+              <span>1–2 人合作對話完成紀錄</span>
+            </div>
+          </div>
+
+          <div class="review-list" id="review-status-list"></div>
+
+          <div class="btn-row" style="margin-top: var(--space-md);">
+            <button type="button" class="btn btn-secondary" id="reset-all-btn" onclick="handleResetAll(this)">重設全部學習紀錄</button>
+            <span id="reset-inline-msg" style="font-size: var(--label-size); color: var(--on-surface-variant);" aria-live="polite"></span>
+          </div>
+        </div>
+
+        <!-- Student Self-Evaluation (Zero PII) -->
+        <div class="card is-leaf-highlight">
+          <h3>學生自我評量表（免填任何個人資料）</h3>
+          <p>請依據今日自學與討論的真實感受，點選每項學習目標的掌握程度；若有「想再複習」的項目，歡迎點選上方的「返回複習」按鈕再挑戰一次！</p>
+          <div id="self-eval-list" style="display:grid; gap: var(--space-sm); margin-bottom: var(--space-md);"></div>
+
+          <div>
+            <label for="takeaway-note" class="notes-label">一句話探索筆記：今天最讓我有感觸的公民發現是……（請勿填寫姓名、班級或座號）</label>
+            <textarea id="takeaway-note" class="notes-textarea" placeholder="例如：原來不是所有事都能用多數決，不能投票剝奪少數同學的權利；我也學會了社區意識的重要……" oninput="saveNote(this.value)"></textarea>
+          </div>
+
+          <div class="btn-row" style="margin-top: var(--space-md);">
+            <button type="button" class="btn btn-primary" onclick="exportLearningSummary()">匯出本次探索檢核筆記（.txt）</button>
+            <span id="export-msg" style="font-size: var(--label-size); font-weight: 700;" aria-live="polite"></span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p><strong>內容取材與依據：</strong>康軒版國中《公民與社會》第一冊第 5 課〈校園生活中的公共參與〉、第 6 課〈社區與部落〉及 12 年國教素養導向教學方案；參考法規包含《中華民國憲法》、《教育基本法》、《兒童權利公約》、內政部《會議規範》、《原住民族基本法》、《國家語言發展法》。</p>
+      <p>本互動網頁為無障礙自學與 1–2 人合作學習設計，不蒐集或傳輸任何學生個人資料。</p>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    // ==================== DATA DEFINITIONS (Backtick Template Literals) ====================
+    var MATCH_CONFIG = {
+      u1: {
+        leftTitle: `左側｜校園權利與情境`,
+        rightTitle: `右側｜尊重他人的對應責任`,
+        leftItems: [
+          { id: `u1_l1`, text: `學習方面｜教室內專心聽課與舉手發問`, target: `u1_r1` },
+          { id: `u1_l2`, text: `財產方面｜自由使用自己的平板與文具`, target: `u1_r2` },
+          { id: `u1_l3`, text: `身體自主方面｜不受體罰或霸凌侵害`, target: `u1_r3` },
+          { id: `u1_l4`, text: `名譽隱私方面｜保護個人書包與名聲`, target: `u1_r4` }
+        ],
+        rightItems: [
+          { id: `u1_r3`, text: `不因「開玩笑」而肢體推打或言語排擠同學` },
+          { id: `u1_r1`, text: `不在創客或一般教室嬉鬧，避免干擾他人學習` },
+          { id: `u1_r4`, text: `不在網路公開嘲諷他人，也不任意翻動他人置物櫃` },
+          { id: `u1_r2`, text: `未經同意不擅自拿取、使用或破壞他人財物` }
+        ],
+        explanations: {
+          u1_l1: `學習方面：享有受教權與學習權，同時須做到不干擾他人學習。`,
+          u1_l2: `財產方面：享有自由使用己物權利，也要避免未經同意擅用他人財物。`,
+          u1_l3: `身體自主方面：身心不受體罰或霸凌，也不可藉開玩笑傷害同學身心。`,
+          u1_l4: `名譽隱私方面：受《民法》人格權保障，不辱罵造謠且不翻動他人物品。`
+        }
+      },
+      u4: {
+        leftTitle: `左側｜部落實例或法制規範`,
+        rightTitle: `右側｜部落核心意義與保障`,
+        leftItems: [
+          { id: `u4_l1`, text: `排灣族土坂部落的「祖靈屋」祈禱祭祀`, target: `u4_r1` },
+          { id: `u4_l2`, text: `太魯閣族共同狩獵「不打幼獸」、獵物平分`, target: `u4_r2` },
+          { id: `u4_l3`, text: `布農族以族語合唱「八部合音」祈求豐收`, target: `u4_r3` },
+          { id: `u4_l4`, text: `《原住民族基本法》確認部落公法人與諮商權`, target: `u4_r4` }
+        ],
+        rightItems: [
+          { id: `u4_r3`, text: `語言文化傳承｜透過族語形塑認同與文化記憶` },
+          { id: `u4_r1`, text: `傳統信仰重心｜敬畏祖靈庇佑並凝聚部落向心力` },
+          { id: `u4_r4`, text: `保障原住民族自治權｜利用部落資源須先經諮商` },
+          { id: `u4_r2`, text: `生產分配中心｜展現共工互助與生態永續精神` }
+        ],
+        explanations: {
+          u4_l1: `土坂部落祖靈屋是族人祭祀祖靈、凝聚向心力的傳統信仰重心。`,
+          u4_l2: `太魯閣族不打幼獸與獵物平分，體現生產分配中的共工互助與生態永續。`,
+          u4_l3: `布農族以族語唱八部合音，將歷史記憶與對大自然的崇敬透過語言文化傳承。`,
+          u4_l4: `《原住民族基本法》確認部落公法人與自治權，使用原住民族資源須與部落諮商。`
+        }
+      }
+    };
+
+    var ORDER_STEPS = [
+      { id: `s1`, label: `宣布開會`, detail: `選出主席、司儀、紀錄，由主席報告議程並宣布開會` },
+      { id: `s2`, label: `報告事項`, detail: `由主席與班級幹部進行工作報告` },
+      { id: `s3`, label: `討論事項`, detail: `依序進行提案或動議、充分討論與多數決表決` },
+      { id: `s4`, label: `臨時動議`, detail: `會議中提出非原訂議程內的其他待討論議案` },
+      { id: `s5`, label: `散會與導師講評`, detail: `主席宣布散會，導師提示會議規則並總結回饋` }
+    ];
+    var CORRECT_ORDER = [`s1`, `s2`, `s3`, `s4`, `s5`];
+    var SHUFFLED_ORDER = [`s3`, `s1`, `s5`, `s2`, `s4`];
+
+    var DIAGRAM_CONFIG = {
+      slots: [
+        { id: `slot_region`, clue: `共同生活的地理範圍（空間）`, expected: `w_region`, isCore: false },
+        { id: `slot_residents`, clue: `久住此地、互動交流的人們`, expected: `w_residents`, isCore: false },
+        { id: `slot_consciousness`, clue: `最關鍵核心要素：認同感與歸屬感`, expected: `w_consciousness`, isCore: true },
+        { id: `slot_relations`, clue: `彼此重疊、息息相關的生活連結`, expected: `w_relations`, isCore: false },
+        { id: `slot_org`, clue: `解決問題與推動發展的自治團體`, expected: `w_org`, isCore: false }
+      ],
+      words: [
+        { id: `w_org`, label: `社區組織` },
+        { id: `w_residents`, label: `居民` },
+        { id: `w_consciousness`, label: `社區意識` },
+        { id: `w_region`, label: `地區` },
+        { id: `w_relations`, label: `共同關係` }
+      ]
+    };
+
+    var QUIZZES = {
+      u1: [
+        {
+          id: `q1`,
+          stem: `1. 若因法定傳染病導致學校預防性停課，學校提供多元彈性教學或「因材網」等線上學習平臺，讓學生能「停課不停學」。這項措施主要是為了保障學生在校的哪一項權利？`,
+          options: [
+            { key: `A`, text: `自由使用手機平板的財產權` },
+            { key: `B`, text: `受國民教育之受教權與學習權` },
+            { key: `C`, text: `免受他人窺探書包的隱私權` },
+            { key: `D`, text: `維護個人不被辱罵的名譽權` }
+          ],
+          correct: `B`,
+          explain: `《憲法》第21條與《教育基本法》第1條保障人民學習與受教育權利，「停課不停學」即為了維護學生的學習權與受教權。`
+        },
+        {
+          id: `q2`,
+          stem: `2. 延伸課後案例〈法國校園全面禁用手機〉：如果我國校園討論實施更嚴格的手機使用規範，依據「權利與義務雙向平衡」的公民素養，我們應同時考量哪兩個面向？`,
+          options: [
+            { key: `A`, text: `只須考慮教師管教方便與學校成績排名` },
+            { key: `B`, text: `只須要求學生遵守規定，不必討論學生權利` },
+            { key: `C`, text: `須同時評估影響學生的「權利」（如財產權、人格權）與增加的「義務」（不得使用）` },
+            { key: `D`, text: `教師可依法永久沒收學生物品，不須通知家長領回` }
+          ],
+          correct: `C`,
+          explain: `教案雙向評量強調：規範調整時須同時檢視對學生「權利」（如財產權、人格權）的影響與「義務」（不得使用的規範），且一般妨害教學物品僅能「暫時保管」並通知家長領回，不得任意永久沒收。`
+        }
+      ],
+      u2: [
+        {
+          id: `q1`,
+          stem: `1. 開班會時，後排幾位同學一直在玩牌和吃東西，發出吵雜聲音，導致阿偉完全聽不清楚臺上同學的發言內容，影響到他參與會議的權利。阿偉此時應向主席提出什麼？`,
+          options: [
+            { key: `A`, text: `權宜問題（因偶發事件妨礙聽覺與出席權益）` },
+            { key: `B`, text: `秩序問題（因發言超過五分鐘未依程序進行）` },
+            { key: `C`, text: `書面提案（會前經同學簽名附署的議案）` },
+            { key: `D`, text: `臨時動議（必須等到散會前才能提出）` }
+          ],
+          correct: `A`,
+          explain: `會場喧擾妨礙出席人聽覺與參與權利，屬於偶發影響全體或個人權益的「權宜問題」，順序最優先，可中斷發言不須附議，由主席立刻制止處理（111會考題考點）。`
+        },
+        {
+          id: `q2`,
+          stem: `2. 在班會「討論事項」中，班上同學提出四個想投票表決的點子。依據「學生自治界線與多數決原則」，下列哪一項最「適合」透過班會討論與表決來決定？`,
+          options: [
+            { key: `A`, text: `表決「全班以後不必來學校上學」` },
+            { key: `B`, text: `表決「小宇以後營養午餐都不能吃雞腿」` },
+            { key: `C`, text: `表決「以後班務都由班長一人決定，大家不再表決」` },
+            { key: `D`, text: `表決「班級運動會班服樣式與橘色或綠色配色」` }
+          ],
+          correct: `D`,
+          explain: `班服樣式屬於班級共同公共事務且未侵害任何人基本權利，最適合透過班會討論表決；(A)違反憲法受教義務、(B)限制特定人權利易淪為多數暴力、(C)以多數決廢除多數決原則，皆不適合多數決。`
+        }
+      ],
+      u3: [
+        {
+          id: `q1`,
+          stem: `1. 面對〈菸味擾鄰，管到家裡？〉的爭議，7樓住戶抱怨二手菸害，6樓住戶主張在家抽菸的自由。如果你是社區管委會（社區組織）成員，哪種處理方式最能發揮調解功能？`,
+          options: [
+            { key: `A`, text: `認為在家抽菸純屬私事，管委會完全不介入` },
+            { key: `B`, text: `直接張貼姓名指責6樓住戶，引起鄰里對立` },
+            { key: `C`, text: `搭建溝通橋梁，召開住戶會議共同商討制定社區吸菸規範或改善通風系統` },
+            { key: `D`, text: `要求7樓住戶自行搬家以減少紛爭` }
+          ],
+          correct: `C`,
+          explain: `二手菸飄散已影響其他住戶健康權，屬社區公共事務。管委會應扮演溝通橋梁，以非暴力理性討論制定社區規範或改善設施，共創和諧居住品質。`
+        },
+        {
+          id: `q2`,
+          stem: `2. 和平社區居民為了提升活動中心使用率並促進鄰里互動，共同募款購置設備作為青少年休閒空間，並開辦聯繫情感的聯歡活動。這項作法最主要能達成哪項效果？`,
+          options: [
+            { key: `A`, text: `取代政府機關制定國家法律` },
+            { key: `B`, text: `凝聚居民的「社區意識」與歸屬感` },
+            { key: `C`, text: `強制限制住戶在家中的私人生活` },
+            { key: `D`, text: `劃出固定不變的社區行政邊界` }
+          ],
+          correct: `B`,
+          explain: `號召居民共同參與聯繫情感的活動，能引發共同需求與認同感，進一步凝聚社區五大要素中最關鍵的「社區意識」（111會考補考考點）。`
+        }
+      ],
+      u4: [
+        {
+          id: `q1`,
+          stem: `1. 經過第 4 站的探索，如果要為「原住民族部落」下一個最完整準確的定義，下列哪一項最符合課本與《原住民族基本法》的精神？`,
+          options: [
+            { key: `A`, text: `單純指一群原住民居住在一起的地理村落範圍` },
+            { key: `B`, text: `只為了發展觀光旅遊而臨時組成的商店協會` },
+            { key: `C`, text: `結合人、土地、傳統信仰、政治組織、生產分配與語言文化的複合式生活與自治共同體` },
+            { key: `D`, text: `由政府直接派任官員管理、不必召開部落會議的行政機關` }
+          ],
+          correct: `C`,
+          explain: `「部落」是複合式概念！依《原基法》規定經核定後具公法人地位，整合了信仰重心、部落會議政治組織、共工生產分配與語言文化傳承，是原住民族自治的基礎。`
+        },
+        {
+          id: `q2`,
+          stem: `2. 面對過去政策與現代化帶來的母語流失危機，我國政府除了制定《原住民族基本法》確認自治權之外，特別制定哪一部法律明定保障各固有族群語言的保存與復興？`,
+          options: [
+            { key: `A`, text: `《國家語言發展法》` },
+            { key: `B`, text: `《國民教育法》` },
+            { key: `C`, text: `《會議規範》` },
+            { key: `D`, text: `《兒童權利公約施行法》` }
+          ],
+          correct: `A`,
+          explain: `《國家語言發展法》明定保障我國各固有族群語言，確保面臨傳承危機的原住民族語言得以保存、傳承與復興；《原住民族基本法》則主要確認部落公法人地位、自治權與諮商權。`
+        }
+      ],
+      finale: [
+        {
+          id: `q1`,
+          stem: `【總檢核 1】班級討論「校慶園遊會攤位」與「如何改善校園積水」時，同學分別使用了開會前寫好的書面連署單，以及開會時臨時舉手提出的新點子。請問這兩者依序稱為什麼？`,
+          options: [
+            { key: `A`, text: `前者為「動議」（須附議）；後者為「提案」（須附署）` },
+            { key: `B`, text: `前者為「提案」（須書面附署）；後者為「動議」（須口頭附議）` },
+            { key: `C`, text: `前者為「權宜問題」；後者為「秩序問題」` },
+            { key: `D`, text: `兩者皆須等主席宣布散會後才能開始討論` }
+          ],
+          correct: `B`,
+          explain: `開會「前」以書面提出並經 1 人以上附署稱為「提案」；開會「中」以口頭提出並經 1 人以上附議稱為「動議」。`
+        },
+        {
+          id: `q2`,
+          stem: `【總檢核 2】小軒在部落參訪中聽到長輩說：「以前政府稱我們為山胞，現在我們爭取正名、設立專責部會，也用《原基法》守護山林！」關於這段歷程，下列敘述何者「正確」？`,
+          options: [
+            { key: `A`, text: `政府在民國 83 年正名為「原住民（族）」，並定 8 月 1 日為原住民族日` },
+            { key: `B`, text: `部落經過核定後仍不具備公法人地位，無法召開部落會議` },
+            { key: `C`, text: `私人企業要在部落傳統領域開發資源，不必經過原住民族或部落諮商` },
+            { key: `D`, text: `太魯閣族狩獵時只取所需並全部留給頭目一人享用，不與族人平分` }
+          ],
+          correct: `A`,
+          explain: `(B) 依《原基法》第2-1條，經核定之部落為「公法人」且應設部落會議；(C) 使用原住民族資源依法須與原住民族或部落諮商；(D) 狩獵展現共工共享精神，獵物共同平分。`
+        },
+        {
+          id: `q3`,
+          stem: `【總檢核 3】比較第 5 課「校園公共參與」與第 6 課「社區參與、部落自治」，下列哪一項是三者最共通的核心精神？`,
+          options: [
+            { key: `A`, text: `只要把所有問題交給政府官員主導解決就好` },
+            { key: `B`, text: `公共事務應交由少數人秘密決定，以提升行政速度` },
+            { key: `C`, text: `成員基於認同感與責任感主動參與討論，並以非暴力理性對話形成共識` },
+            { key: `D`, text: `只要取得過半數投票通過，就可以自由限制少數成員的基本權利` }
+          ],
+          correct: `C`,
+          explain: `無論是校園自治、社區營造還是部落會議，都仰賴成員對共同體的歸屬感與公民德性，透過資訊蒐集、尊重少數與非暴力討論凝聚共識。`
+        },
+        {
+          id: `q4`,
+          stem: `【總檢核 4】七年級的小喬因為被老師誤會帶違禁品而受到不當記過處分，且未給予陳述意見機會。依據第 5 課所學，小喬最合法且合理的救濟途徑為何？`,
+          options: [
+            { key: `A`, text: `在網路社群平臺發文辱罵老師的個人隱私作為報復` },
+            { key: `B`, text: `偷偷翻開同學書包確認有沒有相同物品` },
+            { key: `C`, text: `向學校的「學生申訴評議委員會」以書面提出申訴` },
+            { key: `D`, text: `要求全班開班會表決讓自己以後不必來學校上課` }
+          ],
+          correct: `C`,
+          explain: `權益因學校不當懲處或決議受損時，依法可向「學生申訴評議委員會」提出書面申訴（不服可再申訴一次）；網路辱罵觸法侵害名譽、翻書包侵害隱私、表決不上學違反受教義務。`
+        }
+      ]
+    };
+
+    var SELF_EVAL_GOALS = [
+      { id: `g1`, text: `1. 我能說出學生在校園的四項權利（學習、財產、身體自主、名譽隱私）及尊重他人權利的責任。` },
+      { id: `g2`, text: `2. 我能透過問卷或訪談蒐集正反資訊，並尊重他人對校園公共事務的不同想法。` },
+      { id: `g3`, text: `3. 我了解班會程序（提案/動議、權宜/秩序問題）與不適合用多數決表決的界線。` },
+      { id: `g4`, text: `4. 我能說出社區的五大組成要素，並理解「社區意識」對社區參與的重要性。` },
+      { id: `g5`, text: `5. 我能解釋原住民族部落的四大重要性，以及部落參與和法制保障如何促成永續發展。` }
+    ];
+
+    // ==================== APPLICATION STATE ====================
+    var appState = {
+      u1Match: {},
+      u1MatchChecked: false,
+      u1Quiz: { q1: null, q2: null },
+      u1Discussed: false,
+
+      u2Order: SHUFFLED_ORDER.slice(),
+      u2OrderChecked: false,
+      u2Quiz: { q1: null, q2: null },
+      u2Discussed: false,
+
+      u3Slots: {
+        slot_region: null,
+        slot_residents: null,
+        slot_consciousness: null,
+        slot_relations: null,
+        slot_org: null
+      },
+      u3SlotsChecked: false,
+      u3Quiz: { q1: null, q2: null },
+      u3Discussed: false,
+
+      u4Match: {},
+      u4MatchChecked: false,
+      u4Quiz: { q1: null, q2: null },
+      u4Discussed: false,
+
+      fQuiz: { q1: null, q2: null, q3: null, q4: null },
+      selfEval: { g1: null, g2: null, g3: null, g4: null, g5: null },
+      takeawayNote: ``
+    };
+
+    // Transient UI selection state (not persisted)
+    var uiTemp = {
+      u1SelectedLeft: null,
+      u4SelectedLeft: null,
+      u3SelectedWord: null,
+      u3SelectedSlot: null
+    };
+
+    // ==================== SVG ICON HELPERS (Always Paired with Text) ====================
+    function iconCheckSvg() {
+      return `<svg class="feedback-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>`;
+    }
+    function iconCrossSvg() {
+      return `<svg class="feedback-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg>`;
+    }
+    function iconInfoSvg() {
+      return `<svg class="feedback-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>`;
+    }
+
+    function announceA11y(msg) {
+      var el = document.getElementById('a11y-announcer');
+      if (!el) return;
+      el.textContent = ``;
+      setTimeout(function() {
+        if (el) el.textContent = msg;
+      }, 30);
+    }
+
+    // ==================== PERSISTENCE VIA NOTEBOOK APP API ====================
+    async function loadState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          var saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            if (saved.u1Match) appState.u1Match = saved.u1Match;
+            if (typeof saved.u1MatchChecked === 'boolean') appState.u1MatchChecked = saved.u1MatchChecked;
+            if (saved.u1Quiz) appState.u1Quiz = Object.assign({}, appState.u1Quiz, saved.u1Quiz);
+            if (typeof saved.u1Discussed === 'boolean') appState.u1Discussed = saved.u1Discussed;
+
+            if (Array.isArray(saved.u2Order) && saved.u2Order.length === 5) appState.u2Order = saved.u2Order;
+            if (typeof saved.u2OrderChecked === 'boolean') appState.u2OrderChecked = saved.u2OrderChecked;
+            if (saved.u2Quiz) appState.u2Quiz = Object.assign({}, appState.u2Quiz, saved.u2Quiz);
+            if (typeof saved.u2Discussed === 'boolean') appState.u2Discussed = saved.u2Discussed;
+
+            if (saved.u3Slots) appState.u3Slots = Object.assign({}, appState.u3Slots, saved.u3Slots);
+            if (typeof saved.u3SlotsChecked === 'boolean') appState.u3SlotsChecked = saved.u3SlotsChecked;
+            if (saved.u3Quiz) appState.u3Quiz = Object.assign({}, appState.u3Quiz, saved.u3Quiz);
+            if (typeof saved.u3Discussed === 'boolean') appState.u3Discussed = saved.u3Discussed;
+
+            if (saved.u4Match) appState.u4Match = saved.u4Match;
+            if (typeof saved.u4MatchChecked === 'boolean') appState.u4MatchChecked = saved.u4MatchChecked;
+            if (saved.u4Quiz) appState.u4Quiz = Object.assign({}, appState.u4Quiz, saved.u4Quiz);
+            if (typeof saved.u4Discussed === 'boolean') appState.u4Discussed = saved.u4Discussed;
+
+            if (saved.fQuiz) appState.fQuiz = Object.assign({}, appState.fQuiz, saved.fQuiz);
+            if (saved.selfEval) appState.selfEval = Object.assign({}, appState.selfEval, saved.selfEval);
+            if (typeof saved.takeawayNote === 'string') appState.takeawayNote = saved.takeawayNote;
+          }
+        }
+      } catch (err) {
+        // Fallback cleanly if API unavailable
+      }
+    }
+
+    async function saveState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (err) {
+        // Ignore persistence errors silently
+      }
+    }
+
+    // ==================== NAVIGATION ====================
+    function jumpToSection(id) {
+      var target = document.getElementById(id);
+      if (!target) return;
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      try {
+        target.focus({ preventScroll: true });
+      } catch (e) {
+        target.focus();
+      }
+    }
+
+    // ==================== MATCHING ENGINE (Unit 1 & Unit 4) ====================
+    function renderMatching(unitKey) {
+      var cfg = MATCH_CONFIG[unitKey];
+      var area = document.getElementById(unitKey + '-match-area');
+      var feedbackEl = document.getElementById(unitKey + '-match-feedback');
+      var badgeEl = document.getElementById(unitKey + '-match-badge');
+      if (!cfg || !area) return;
+
+      var matchMap = unitKey === 'u1' ? appState.u1Match : appState.u4Match;
+      var isChecked = unitKey === 'u1' ? appState.u1MatchChecked : appState.u4MatchChecked;
+      var selectedLeft = unitKey === 'u1' ? uiTemp.u1SelectedLeft : uiTemp.u4SelectedLeft;
+
+      var pairedCount = Object.keys(matchMap).length;
+      if (badgeEl) {
+        badgeEl.textContent = isChecked
+          ? `已檢查結果（已配對 ${pairedCount} / 4 組）`
+          : `已配對 ${pairedCount} / 4 組`;
+      }
+
+      var rightLabelMap = {};
+      cfg.rightItems.forEach(function(r, idx) {
+        rightLabelMap[r.id] = { label: `選項 ${idx + 1}`, text: r.text };
+      });
+
+      var leftHtml = `<div class="match-col"><div class="match-col-title">${cfg.leftTitle}</div>`;
+      cfg.leftItems.forEach(function(item, idx) {
+        var pairedRightId = matchMap[item.id];
+        var cls = `match-item-btn`;
+        var statusTag = ``;
+
+        if (isChecked && pairedRightId) {
+          if (pairedRightId === item.target) {
+            cls += ` is-correct`;
+            statusTag = `<span class="match-tag">${iconCheckSvg()} <span>【配對正確】對應：${rightLabelMap[pairedRightId].label}</span></span>`;
+          } else {
+            cls += ` is-wrong`;
+            statusTag = `<span class="match-tag">${iconCrossSvg()} <span>【請再調整】目前連至：${rightLabelMap[pairedRightId].label}</span></span>`;
+          }
+        } else if (selectedLeft === item.id) {
+          cls += ` is-selected`;
+          statusTag = `<span class="match-tag">${iconInfoSvg()} <span>已選取此項，請點右側進行配對</span></span>`;
+        } else if (pairedRightId) {
+          cls += ` is-paired`;
+          statusTag = `<span class="match-tag">${iconInfoSvg()} <span>已連結：${rightLabelMap[pairedRightId].label}（點此可重選）</span></span>`;
+        } else {
+          statusTag = `<span class="match-tag">編號 ${idx + 1}｜尚未配對</span>`;
+        }
+
+        leftHtml += `
+          <button type="button" class="${cls}" aria-pressed="${selectedLeft === item.id ? 'true' : 'false'}" onclick="selectMatchLeft('${unitKey}', '${item.id}')">
+            ${statusTag}
+            <span>${item.text}</span>
+          </button>`;
+      });
+      leftHtml += `</div>`;
+
+      // Reverse lookup: which left item points to this right item
+      var reverseMap = {};
+      cfg.leftItems.forEach(function(l, idx) {
+        var rId = matchMap[l.id];
+        if (rId) reverseMap[rId] = { leftId: l.id, leftNum: idx + 1 };
+      });
+
+      var rightHtml = `<div class="match-col"><div class="match-col-title">${cfg.rightTitle}</div>`;
+      cfg.rightItems.forEach(function(item, idx) {
+        var linked = reverseMap[item.id];
+        var cls = `match-item-btn`;
+        var tag = `<span class="match-tag">選項 ${idx + 1}｜點擊接收配對</span>`;
+
+        if (linked) {
+          var leftObj = cfg.leftItems.find(function(x) { return x.id === linked.leftId; });
+          if (isChecked && leftObj) {
+            if (leftObj.target === item.id) {
+              cls += ` is-correct`;
+              tag = `<span class="match-tag">${iconCheckSvg()} <span>選項 ${idx + 1}｜與左側「編號 ${linked.leftNum}」配對正確</span></span>`;
+            } else {
+              cls += ` is-wrong`;
+              tag = `<span class="match-tag">${iconCrossSvg()} <span>選項 ${idx + 1}｜與左側「編號 ${linked.leftNum}」不相符</span></span>`;
+            }
+          } else {
+            cls += ` is-paired`;
+            tag = `<span class="match-tag">${iconInfoSvg()} <span>選項 ${idx + 1}｜已連結左側「編號 ${linked.leftNum}」</span></span>`;
+          }
+        }
+
+        rightHtml += `
+          <button type="button" class="${cls}" onclick="selectMatchRight('${unitKey}', '${item.id}')">
+            ${tag}
+            <span>${item.text}</span>
+          </button>`;
+      });
+      rightHtml += `</div>`;
+
+      area.innerHTML = leftHtml + rightHtml;
+
+      if (feedbackEl) {
+        if (!isChecked) {
+          feedbackEl.innerHTML = ``;
+        } else {
+          var correctCount = 0;
+          var detailsHtml = ``;
+          cfg.leftItems.forEach(function(item) {
+            var ok = matchMap[item.id] === item.target;
+            if (ok) correctCount++;
+            detailsHtml += `<li><strong>${ok ? '【正確】' : '【待修正】'}</strong> ${cfg.explanations[item.id]}</li>`;
+          });
+          if (pairedCount < 4) {
+            feedbackEl.innerHTML = `<div class="feedback-box is-info">${iconInfoSvg()}<div><strong>【尚未完成配對】</strong>目前已完成 ${pairedCount} / 4 組配對，請把 4 組都連起來再檢查一次！</div></div>`;
+          } else if (correctCount === 4) {
+            feedbackEl.innerHTML = `<div class="feedback-box is-success">${iconCheckSvg()}<div><strong>【全部答對了！4 / 4 組配對成功】</strong><ul class="clean-list" style="margin-top:6px;">${detailsHtml}</ul></div></div>`;
+          } else {
+            feedbackEl.innerHTML = `<div class="feedback-box is-error">${iconCrossSvg()}<div><strong>【再想一想：答對 ${correctCount} / 4 組】</strong>標示「請再調整」的項目可重新點選左側與右側交換配對，或點「清除重配」再試一次。<ul class="clean-list" style="margin-top:6px;">${detailsHtml}</ul></div></div>`;
+          }
+        }
+      }
+    }
+
+    function selectMatchLeft(unitKey, leftId) {
+      if (unitKey === 'u1') {
+        appState.u1MatchChecked = false;
+        uiTemp.u1SelectedLeft = (uiTemp.u1SelectedLeft === leftId) ? null : leftId;
+      } else {
+        appState.u4MatchChecked = false;
+        uiTemp.u4SelectedLeft = (uiTemp.u4SelectedLeft === leftId) ? null : leftId;
+      }
+      renderMatching(unitKey);
+      announceA11y(`已選取左側項目，請點選右側項目進行配對。`);
+    }
+
+    function selectMatchRight(unitKey, rightId) {
+      var selectedLeft = unitKey === 'u1' ? uiTemp.u1SelectedLeft : uiTemp.u4SelectedLeft;
+      var matchMap = unitKey === 'u1' ? appState.u1Match : appState.u4Match;
+
+      if (!selectedLeft) {
+        announceA11y(`請先點選左側的項目，再點選右側項目完成配對。`);
+        var badge = document.getElementById(unitKey + '-match-badge');
+        if (badge) badge.textContent = `提示：請先點選「左側」一項，再點右側配對！`;
+        return;
+      }
+
+      // Ensure 1-to-1 bijection
+      Object.keys(matchMap).forEach(function(k) {
+        if (matchMap[k] === rightId) delete matchMap[k];
+      });
+      matchMap[selectedLeft] = rightId;
+
+      if (unitKey === 'u1') {
+        uiTemp.u1SelectedLeft = null;
+        appState.u1MatchChecked = false;
+      } else {
+        uiTemp.u4SelectedLeft = null;
+        appState.u4MatchChecked = false;
+      }
+
+      renderMatching(unitKey);
+      updateAllProgress();
+      saveState();
+      announceA11y(`已完成一組配對。`);
+    }
+
+    function checkMatching(unitKey) {
+      if (unitKey === 'u1') {
+        appState.u1MatchChecked = true;
+        uiTemp.u1SelectedLeft = null;
+      } else {
+        appState.u4MatchChecked = true;
+        uiTemp.u4SelectedLeft = null;
+      }
+      renderMatching(unitKey);
+      updateAllProgress();
+      saveState();
+    }
+
+    function resetMatching(unitKey) {
+      if (unitKey === 'u1') {
+        appState.u1Match = {};
+        appState.u1MatchChecked = false;
+        uiTemp.u1SelectedLeft = null;
+      } else {
+        appState.u4Match = {};
+        appState.u4MatchChecked = false;
+        uiTemp.u4SelectedLeft = null;
+      }
+      renderMatching(unitKey);
+      updateAllProgress();
+      saveState();
+      announceA11y(`已清除配對，可以再試一次。`);
+    }
+
+    // ==================== ORDERING ENGINE (Unit 2) ====================
+    function renderOrdering() {
+      var listEl = document.getElementById('u2-order-list');
+      var feedbackEl = document.getElementById('u2-order-feedback');
+      if (!listEl) return;
+
+      var html = ``;
+      appState.u2Order.forEach(function(stepId, idx) {
+        var stepObj = ORDER_STEPS.find(function(s) { return s.id === stepId; });
+        if (!stepObj) return;
+        var rowCls = `order-row`;
+        var statusTxt = ``;
+
+        if (appState.u2OrderChecked) {
+          if (CORRECT_ORDER[idx] === stepId) {
+            rowCls += ` is-correct`;
+            statusTxt = `<span class="match-tag" style="margin-top:4px;">${iconCheckSvg()} <span>【位置正確】應為第 ${idx + 1} 步</span></span>`;
+          } else {
+            rowCls += ` is-wrong`;
+            var expectedPos = CORRECT_ORDER.indexOf(stepId) + 1;
+            statusTxt = `<span class="match-tag" style="margin-top:4px;">${iconCrossSvg()} <span>【順序需調整】提示：此步驟屬於較${expectedPos < idx + 1 ? '前面' : '後面'}的階段</span></span>`;
+          }
+        }
+
+        html += `
+          <li class="${rowCls}">
+            <div class="order-info">
+              <span class="order-num">第 ${idx + 1} 步</span>
+              <div>
+                <strong>${stepObj.label}</strong>
+                <div style="font-size: 0.95rem; color: var(--on-surface-variant);">${stepObj.detail}</div>
+                ${statusTxt}
+              </div>
+            </div>
+            <div class="order-controls">
+              <button type="button" class="move-btn" id="move-up-${idx}" ${idx === 0 ? 'disabled' : ''} aria-label="將「${stepObj.label}」向上移動一格" onclick="moveOrderStep(${idx}, -1)">↑ 上移</button>
+              <button type="button" class="move-btn" id="move-down-${idx}" ${idx === appState.u2Order.length - 1 ? 'disabled' : ''} aria-label="將「${stepObj.label}」向下移動一格" onclick="moveOrderStep(${idx}, 1)">↓ 下移</button>
+            </div>
+          </li>`;
+      });
+
+      listEl.innerHTML = html;
+
+      if (feedbackEl) {
+        if (!appState.u2OrderChecked) {
+          feedbackEl.innerHTML = ``;
+        } else {
+          var correctPositions = 0;
+          appState.u2Order.forEach(function(id, idx) {
+            if (CORRECT_ORDER[idx] === id) correctPositions++;
+          });
+          if (correctPositions === 5) {
+            feedbackEl.innerHTML = `<div class="feedback-box is-success">${iconCheckSvg()}<div><strong>【完全正確！班會流程 5 步驟排對了】</strong><br>正確順序：1. 宣布開會 → 2. 報告事項 → 3. 討論事項（提案／動議、討論、表決） → 4. 臨時動議 → 5. 散會與導師講評。</div></div>`;
+          } else {
+            feedbackEl.innerHTML = `<div class="feedback-box is-error">${iconCrossSvg()}<div><strong>【再想一想：目前對了 ${correctPositions} / 5 個步驟】</strong><br>小提醒：開會前要先「宣布開會」與幹部「報告事項」，接著才是重頭戲「討論事項」，最後才輪到議程外的「臨時動議」與「散會」。</div></div>`;
+          }
+        }
+      }
+    }
+
+    function moveOrderStep(index, delta) {
+      var targetIdx = index + delta;
+      if (targetIdx < 0 || targetIdx >= appState.u2Order.length) return;
+      var movedId = appState.u2Order[index];
+      var movedObj = ORDER_STEPS.find(function(s) { return s.id === movedId; });
+      appState.u2Order[index] = appState.u2Order[targetIdx];
+      appState.u2Order[targetIdx] = movedId;
+      appState.u2OrderChecked = false;
+      renderOrdering();
+      updateAllProgress();
+      saveState();
+
+      // Restore keyboard focus cleanly to the moved item's button
+      var focusId = delta < 0
+        ? (targetIdx === 0 ? 'move-down-' + targetIdx : 'move-up-' + targetIdx)
+        : (targetIdx === appState.u2Order.length - 1 ? 'move-up-' + targetIdx : 'move-down-' + targetIdx);
+      var btnToFocus = document.getElementById(focusId);
+      if (btnToFocus) btnToFocus.focus();
+
+      if (movedObj) announceA11y(`已將「${movedObj.label}」移至第 ${targetIdx + 1} 步。`);
+    }
+
+    function checkOrdering() {
+      appState.u2OrderChecked = true;
+      renderOrdering();
+      updateAllProgress();
+      saveState();
+    }
+
+    function resetOrdering() {
+      appState.u2Order = SHUFFLED_ORDER.slice();
+      appState.u2OrderChecked = false;
+      renderOrdering();
+      updateAllProgress();
+      saveState();
+      announceA11y(`已重新打亂班會流程步驟，請再試一次。`);
+    }
+
+    // ==================== DIAGRAM FILL-IN ENGINE (Unit 3) ====================
+    function renderDiagram() {
+      var slotsEl = document.getElementById('u3-diagram-slots');
+      var bankEl = document.getElementById('u3-word-bank');
+      var feedbackEl = document.getElementById('u3-diagram-feedback');
+      var badgeEl = document.getElementById('u3-diagram-badge');
+      if (!slotsEl || !bankEl) return;
+
+      var filledCount = 0;
+      var usedWords = {};
+      DIAGRAM_CONFIG.slots.forEach(function(s) {
+        var val = appState.u3Slots[s.id];
+        if (val) {
+          filledCount++;
+          usedWords[val] = true;
+        }
+      });
+
+      if (badgeEl) {
+        badgeEl.textContent = appState.u3SlotsChecked
+          ? `已檢查結果（已填入 ${filledCount} / 5 要素）`
+          : `已填入 ${filledCount} / 5 要素`;
+      }
+
+      var slotsHtml = ``;
+      DIAGRAM_CONFIG.slots.forEach(function(slot) {
+        var wordId = appState.u3Slots[slot.id];
+        var wordObj = DIAGRAM_CONFIG.words.find(function(w) { return w.id === wordId; });
+        var cls = `slot-btn`;
+        var wrapperCls = slot.isCore ? `diagram-slot-core` : ``;
+        var valDisplay = wordObj ? wordObj.label : `（點此填入要素）`;
+        var statusIcon = ``;
+
+        if (appState.u3SlotsChecked && wordObj) {
+          if (wordId === slot.expected) {
+            cls += ` is-correct`;
+            statusIcon = iconCheckSvg();
+            valDisplay = `【正確】${wordObj.label}`;
+          } else {
+            cls += ` is-wrong`;
+            statusIcon = iconCrossSvg();
+            valDisplay = `【再調整】${wordObj.label}`;
+          }
+        } else if (uiTemp.u3SelectedSlot === slot.id) {
+          cls += ` is-target-active`;
+        } else if (wordObj) {
+          cls += ` is-filled`;
+          statusIcon = iconInfoSvg();
+        }
+
+        slotsHtml += `
+          <div class="${wrapperCls}">
+            <button type="button" class="${cls}" onclick="clickDiagramSlot('${slot.id}')" aria-label="${slot.clue}，目前內容：${wordObj ? wordObj.label : '空白'}">
+              <span class="slot-clue">${slot.isCore ? '★ 核心關鍵要素：' : ''}${slot.clue}</span>
+              <span class="slot-value">${statusIcon}<span>${valDisplay}</span></span>
+            </button>
+          </div>`;
+      });
+      slotsEl.innerHTML = slotsHtml;
+
+      var bankHtml = `<span style="font-size: var(--label-size); font-weight: 700; color: var(--on-surface-variant); align-self:center; margin-right: 4px;">五要素詞庫：</span>`;
+      DIAGRAM_CONFIG.words.forEach(function(w) {
+        var isUsed = !!usedWords[w.id];
+        var isSel = uiTemp.u3SelectedWord === w.id;
+        bankHtml += `
+          <button type="button" class="word-chip-btn ${isSel ? 'is-selected' : ''}" ${isUsed ? 'disabled' : ''} aria-pressed="${isSel ? 'true' : 'false'}" onclick="clickWordChip('${w.id}')">
+            <span>${w.label}</span>
+          </button>`;
+      });
+      bankEl.innerHTML = bankHtml;
+
+      if (feedbackEl) {
+        if (!appState.u3SlotsChecked) {
+          feedbackEl.innerHTML = ``;
+        } else {
+          var correctCount = 0;
+          DIAGRAM_CONFIG.slots.forEach(function(s) {
+            if (appState.u3Slots[s.id] === s.expected) correctCount++;
+          });
+          if (filledCount < 5) {
+            feedbackEl.innerHTML = `<div class="feedback-box is-info">${iconInfoSvg()}<div><strong>【尚未填滿】</strong>請將詞庫中的 5 個要素全部填入圖中空位，再按檢查！</div></div>`;
+          } else if (correctCount === 5) {
+            feedbackEl.innerHTML = `<div class="feedback-box is-success">${iconCheckSvg()}<div><strong>【填圖全對！5 / 5 要素正確歸位】</strong><br>圖轉文小結：社區是「居民」在特定「地區」，因為「共同關係」互動而產生核心「社區意識」（認同與歸屬感），進而成立「社區組織」共同解決問題！</div></div>`;
+          } else {
+            feedbackEl.innerHTML = `<div class="feedback-box is-error">${iconCrossSvg()}<div><strong>【再想一想：答對 ${correctCount} / 5 個要素】</strong><br>點擊標示「再調整」的空位即可把詞卡退回詞庫重新配對，提示：最中央的核心是「認同與歸屬感」。</div></div>`;
+          }
+        }
+      }
+    }
+
+    function clickWordChip(wordId) {
+      appState.u3SlotsChecked = false;
+      if (uiTemp.u3SelectedSlot) {
+        appState.u3Slots[uiTemp.u3SelectedSlot] = wordId;
+        uiTemp.u3SelectedSlot = null;
+        uiTemp.u3SelectedWord = null;
+        renderDiagram();
+        updateAllProgress();
+        saveState();
+        announceA11y(`已將要素填入目標位置。`);
+      } else {
+        uiTemp.u3SelectedWord = (uiTemp.u3SelectedWord === wordId) ? null : wordId;
+        renderDiagram();
+        announceA11y(`已選取詞卡，請點選概念圖中的空位填入。`);
+      }
+    }
+
+    function clickDiagramSlot(slotId) {
+      appState.u3SlotsChecked = false;
+      if (uiTemp.u3SelectedWord) {
+        appState.u3Slots[slotId] = uiTemp.u3SelectedWord;
+        uiTemp.u3SelectedWord = null;
+        uiTemp.u3SelectedSlot = null;
+        renderDiagram();
+        updateAllProgress();
+        saveState();
+        announceA11y(`已填入要素。`);
+      } else if (appState.u3Slots[slotId]) {
+        // Return word back to bank
+        appState.u3Slots[slotId] = null;
+        uiTemp.u3SelectedSlot = null;
+        renderDiagram();
+        updateAllProgress();
+        saveState();
+        announceA11y(`已將此位置的詞卡退回詞庫。`);
+      } else {
+        uiTemp.u3SelectedSlot = (uiTemp.u3SelectedSlot === slotId) ? null : slotId;
+        renderDiagram();
+        announceA11y(`已選取空位，請點選下方詞庫的要素填入。`);
+      }
+    }
+
+    function checkDiagram() {
+      appState.u3SlotsChecked = true;
+      uiTemp.u3SelectedWord = null;
+      uiTemp.u3SelectedSlot = null;
+      renderDiagram();
+      updateAllProgress();
+      saveState();
+    }
+
+    function resetDiagram() {
+      Object.keys(appState.u3Slots).forEach(function(k) {
+        appState.u3Slots[k] = null;
+      });
+      appState.u3SlotsChecked = false;
+      uiTemp.u3SelectedWord = null;
+      uiTemp.u3SelectedSlot = null;
+      renderDiagram();
+      updateAllProgress();
+      saveState();
+      announceA11y(`已清空社區五要素填圖，可以重新挑戰。`);
+    }
+
+    // ==================== 4-OPTION QUIZ ENGINE ====================
+    function renderQuizGroup(groupKey, containerId) {
+      var container = document.getElementById(containerId);
+      var questions = QUIZZES[groupKey];
+      if (!container || !questions) return;
+
+      var stateObj = groupKey === 'finale' ? appState.fQuiz : appState[groupKey + 'Quiz'];
+      var html = ``;
+
+      questions.forEach(function(q) {
+        var chosen = stateObj[q.id];
+        var isAnswered = !!chosen;
+        var isCorrect = chosen === q.correct;
+
+        var optsHtml = ``;
+        q.options.forEach(function(opt) {
+          var cls = `option-btn`;
+          var statusPrefix = ``;
+          if (isAnswered && chosen === opt.key) {
+            if (isCorrect) {
+              cls += ` is-chosen-correct`;
+              statusPrefix = iconCheckSvg();
+            } else {
+              cls += ` is-chosen-wrong`;
+              statusPrefix = iconCrossSvg();
+            }
+          }
+          optsHtml += `
+            <button type="button" class="${cls}" aria-pressed="${chosen === opt.key ? 'true' : 'false'}" onclick="answerQuiz('${groupKey}', '${q.id}', '${opt.key}')">
+              ${statusPrefix}
+              <span class="option-key">(${opt.key})</span>
+              <span>${opt.text}</span>
+            </button>`;
+        });
+
+        var feedbackHtml = ``;
+        if (isAnswered) {
+          if (isCorrect) {
+            feedbackHtml = `
+              <div class="feedback-box is-success" aria-live="polite">
+                ${iconCheckSvg()}
+                <div><strong>【答對了！】</strong>${q.explain}</div>
+              </div>`;
+          } else {
+            feedbackHtml = `
+              <div class="feedback-box is-error" aria-live="polite">
+                ${iconCrossSvg()}
+                <div>
+                  <strong>【再想一想，不是 (${chosen}) 喔！】</strong>正確答案是 <strong>(${q.correct})</strong>。<br>${q.explain}
+                  <div style="margin-top:8px;">
+                    <button type="button" class="btn btn-secondary" style="min-height:44px; padding: 6px 14px; font-size:0.95rem;" onclick="retryQuiz('${groupKey}', '${q.id}')">重選這題（再試一次）</button>
+                  </div>
+                </div>
+              </div>`;
+          }
+        }
+
+        html += `
+          <fieldset class="quiz-fieldset">
+            <legend class="quiz-legend">${q.stem}</legend>
+            <div class="options-list">${optsHtml}</div>
+            ${feedbackHtml}
+          </fieldset>`;
+      });
+
+      container.innerHTML = html;
+    }
+
+    function answerQuiz(groupKey, qId, optionKey) {
+      var stateObj = groupKey === 'finale' ? appState.fQuiz : appState[groupKey + 'Quiz'];
+      if (!stateObj) return;
+      stateObj[qId] = optionKey;
+      renderQuizGroup(groupKey, groupKey === 'finale' ? 'finale-quiz-container' : groupKey + '-quiz-container');
+      updateAllProgress();
+      saveState();
+    }
+
+    function retryQuiz(groupKey, qId) {
+      var stateObj = groupKey === 'finale' ? appState.fQuiz : appState[groupKey + 'Quiz'];
+      if (!stateObj) return;
+      stateObj[qId] = null;
+      renderQuizGroup(groupKey, groupKey === 'finale' ? 'finale-quiz-container' : groupKey + '-quiz-container');
+      updateAllProgress();
+      saveState();
+      announceA11y(`已清除此題作答，請重新選擇答案。`);
+    }
+
+    // ==================== GROUP DISCUSSION CHECKOFF ====================
+    function toggleDiscussion(unitKey, checked) {
+      appState[unitKey + 'Discussed'] = !!checked;
+      renderDiscussionUI(unitKey);
+      updateAllProgress();
+      saveState();
+      announceA11y(checked ? `已確認完成本單元小組討論。` : `已取消本單元小組討論確認。`);
+    }
+
+    function renderDiscussionUI(unitKey) {
+      var checked = !!appState[unitKey + 'Discussed'];
+      var chk = document.getElementById(unitKey + '-disc-check');
+      var lbl = document.getElementById(unitKey + '-disc-label');
+      var tag = document.getElementById(unitKey + '-disc-status');
+      if (chk) chk.checked = checked;
+      if (lbl) {
+        if (checked) lbl.classList.add('is-checked');
+        else lbl.classList.remove('is-checked');
+      }
+      if (tag) {
+        tag.innerHTML = checked
+          ? `${iconCheckSvg()} <span>已完成討論</span>`
+          : `<span>尚未確認</span>`;
+      }
+    }
+
+    // ==================== FINALE SELF-EVALUATION & SUMMARY ====================
+    function renderSelfEval() {
+      var listEl = document.getElementById('self-eval-list');
+      if (!listEl) return;
+
+      var levels = [
+        { key: `mastered`, label: `已充分掌握` },
+        { key: `review`, label: `想再複習` },
+        { key: `discuss`, label: `想找老師或同學討論` }
+      ];
+
+      var html = ``;
+      SELF_EVAL_GOALS.forEach(function(goal) {
+        var cur = appState.selfEval[goal.id];
+        var btnsHtml = ``;
+        levels.forEach(function(lv) {
+          var active = cur === lv.key;
+          btnsHtml += `
+            <button type="button" class="eval-pill-btn ${active ? 'is-active' : ''}" aria-pressed="${active ? 'true' : 'false'}" onclick="setSelfEval('${goal.id}', '${lv.key}')">
+              ${active ? iconCheckSvg() : ''}
+              <span>${lv.label}</span>
+            </button>`;
+        });
+        html += `
+          <div class="self-eval-row">
+            <div style="font-weight:700;">${goal.text}</div>
+            <div class="self-eval-btns">${btnsHtml}</div>
+          </div>`;
+      });
+      listEl.innerHTML = html;
+
+      var noteEl = document.getElementById('takeaway-note');
+      if (noteEl && noteEl.value !== appState.takeawayNote) {
+        noteEl.value = appState.takeawayNote || ``;
+      }
+    }
+
+    function setSelfEval(goalId, levelKey) {
+      appState.selfEval[goalId] = (appState.selfEval[goalId] === levelKey) ? null : levelKey;
+      renderSelfEval();
+      updateAllProgress();
+      saveState();
+    }
+
+    function saveNote(val) {
+      appState.takeawayNote = val;
+      saveState();
+    }
+
+    // ==================== PROGRESS & STATUS CALCULATION ====================
+    function computeUnitStatus(unitKey) {
+      if (unitKey === 'u1') {
+        var mDone = Object.keys(appState.u1Match).length === 4 && appState.u1MatchChecked;
+        var q1 = !!appState.u1Quiz.q1;
+        var q2 = !!appState.u1Quiz.q2;
+        var d = !!appState.u1Discussed;
+        var started = Object.keys(appState.u1Match).length > 0 || q1 || q2 || d;
+        var complete = mDone && q1 && q2 && d;
+        return { started: started, complete: complete, detail: `配對${mDone ? '已完成' : '未完成'} · 選擇題 ${(q1?1:0)+(q2?1:0)}/2 · 小組討論${d ? '已確認' : '未確認'}` };
+      }
+      if (unitKey === 'u2') {
+        var oDone = appState.u2OrderChecked;
+        var q1 = !!appState.u2Quiz.q1;
+        var q2 = !!appState.u2Quiz.q2;
+        var d = !!appState.u2Discussed;
+        var started = oDone || q1 || q2 || d || JSON.stringify(appState.u2Order) !== JSON.stringify(SHUFFLED_ORDER);
+        var complete = oDone && q1 && q2 && d;
+        return { started: started, complete: complete, detail: `流程排序${oDone ? '已檢查' : '未檢查'} · 選擇題 ${(q1?1:0)+(q2?1:0)}/2 · 小組討論${d ? '已確認' : '未確認'}` };
+      }
+      if (unitKey === 'u3') {
+        var filled = 0;
+        Object.keys(appState.u3Slots).forEach(function(k) { if (appState.u3Slots[k]) filled++; });
+        var dDone = filled === 5 && appState.u3SlotsChecked;
+        var q1 = !!appState.u3Quiz.q1;
+        var q2 = !!appState.u3Quiz.q2;
+        var d = !!appState.u3Discussed;
+        var started = filled > 0 || q1 || q2 || d;
+        var complete = dDone && q1 && q2 && d;
+        return { started: started, complete: complete, detail: `填圖${dDone ? '已完成' : '未完成'} · 選擇題 ${(q1?1:0)+(q2?1:0)}/2 · 小組討論${d ? '已確認' : '未確認'}` };
+      }
+      if (unitKey === 'u4') {
+        var mDone = Object.keys(appState.u4Match).length === 4 && appState.u4MatchChecked;
+        var q1 = !!appState.u4Quiz.q1;
+        var q2 = !!appState.u4Quiz.q2;
+        var d = !!appState.u4Discussed;
+        var started = Object.keys(appState.u4Match).length > 0 || q1 || q2 || d;
+        var complete = mDone && q1 && q2 && d;
+        return { started: started, complete: complete, detail: `配對${mDone ? '已完成' : '未完成'} · 選擇題 ${(q1?1:0)+(q2?1:0)}/2 · 小組討論${d ? '已確認' : '未確認'}` };
+      }
+      // Finale
+      var fCount = 0;
+      Object.keys(appState.fQuiz).forEach(function(k) { if (appState.fQuiz[k]) fCount++; });
+      var eCount = 0;
+      Object.keys(appState.selfEval).forEach(function(k) { if (appState.selfEval[k]) eCount++; });
+      return {
+        started: fCount > 0 || eCount > 0,
+        complete: fCount === 4 && eCount === 5,
+        detail: `跨單元總檢核 ${fCount}/4 題 · 自我評量 ${eCount}/5 項`
+      };
+    }
+
+    function updateAllProgress() {
+      var units = ['u1', 'u2', 'u3', 'u4', 'finale'];
+      var completeUnits = 0;
+
+      units.forEach(function(u) {
+        var st = computeUnitStatus(u);
+        if (st.complete) completeUnits++;
+        var btn = document.getElementById('nav-btn-' + u);
+        var statusEl = document.getElementById('nav-status-' + u);
+        if (btn) {
+          btn.classList.remove('is-prep', 'is-peak');
+          if (st.complete) btn.classList.add('is-peak');
+          else if (st.started) btn.classList.add('is-prep');
+        }
+        if (statusEl) {
+          statusEl.textContent = st.complete ? `✓ 已完成` : (st.started ? `● 探索中` : `未開始`);
+        }
+      });
+
+      var pct = Math.round((completeUnits / 5) * 100);
+      var fillEl = document.getElementById('overall-progress-fill');
+      var lblEl = document.getElementById('overall-progress-label');
+      if (fillEl) fillEl.style.width = pct + '%';
+      if (lblEl) lblEl.textContent = `${completeUnits} / 5 站完成（${pct}%）`;
+
+      // Finale Quiz Badge & Summary Counts
+      var fAnswered = 0;
+      Object.keys(appState.fQuiz).forEach(function(k) { if (appState.fQuiz[k]) fAnswered++; });
+      var fBadge = document.getElementById('finale-score-badge');
+      if (fBadge) fBadge.textContent = `已作答 ${fAnswered} / 4 題`;
+
+      var totalCorrect = 0;
+      ['u1', 'u2', 'u3', 'u4', 'finale'].forEach(function(gk) {
+        var sObj = gk === 'finale' ? appState.fQuiz : appState[gk + 'Quiz'];
+        QUIZZES[gk].forEach(function(q) {
+          if (sObj[q.id] === q.correct) totalCorrect++;
+        });
+      });
+
+      var discCount = (appState.u1Discussed ? 1 : 0) + (appState.u2Discussed ? 1 : 0) + (appState.u3Discussed ? 1 : 0) + (appState.u4Discussed ? 1 : 0);
+
+      var sumUnits = document.getElementById('sum-units');
+      var sumQuiz = document.getElementById('sum-quiz');
+      var sumDisc = document.getElementById('sum-disc');
+      if (sumUnits) sumUnits.textContent = `${completeUnits} / 5 站`;
+      if (sumQuiz) sumQuiz.textContent = `${totalCorrect} / 12 題`;
+      if (sumDisc) sumDisc.textContent = `${discCount} / 4 次`;
+
+      // Render Review Rows with Return-to-Review buttons
+      var reviewList = document.getElementById('review-status-list');
+      if (reviewList) {
+        var rowMeta = [
+          { key: 'u1', sec: 'unit-1', title: '第 1 站｜校園生活權利與責任' },
+          { key: 'u2', sec: 'unit-2', title: '第 2 站｜班會程序與學生自治' },
+          { key: 'u3', sec: 'unit-3', title: '第 3 站｜社區參與與社區意識' },
+          { key: 'u4', sec: 'unit-4', title: '第 4 站｜原住民族部落意義與永續發展' }
+        ];
+        var rHtml = ``;
+        rowMeta.forEach(function(rm) {
+          var st = computeUnitStatus(rm.key);
+          rHtml += `
+            <div class="review-row">
+              <div>
+                <strong>${rm.title}</strong>
+                <div style="font-size: var(--label-size); color: var(--on-surface-variant);">
+                  ${st.complete ? '【已完成】' : (st.started ? '【探索中】' : '【尚未開始】')}${st.detail}
+                </div>
+              </div>
+              <button type="button" class="btn btn-secondary" style="min-height:44px; padding: 6px 14px;" onclick="jumpToSection('${rm.sec}')">返回複習本站</button>
+            </div>`;
+        });
+        reviewList.innerHTML = rHtml;
+      }
+    }
+
+    // ==================== TWO-STEP SAFE RESET (NO confirm()) ====================
+    function handleResetAll(btn) {
+      var msgEl = document.getElementById('reset-inline-msg');
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.classList.remove('btn-secondary');
+        btn.classList.add('btn-warning-confirm');
+        btn.textContent = `確定清空全部作答嗎？再次點擊確認`;
+        if (msgEl) msgEl.textContent = `若要保留紀錄，請勿再次點擊。`;
+        return;
+      }
+
+      btn.dataset.armed = 'false';
+      btn.classList.remove('btn-warning-confirm');
+      btn.classList.add('btn-secondary');
+      btn.textContent = `重設全部學習紀錄`;
+
+      appState = {
+        u1Match: {}, u1MatchChecked: false, u1Quiz: { q1: null, q2: null }, u1Discussed: false,
+        u2Order: SHUFFLED_ORDER.slice(), u2OrderChecked: false, u2Quiz: { q1: null, q2: null }, u2Discussed: false,
+        u3Slots: { slot_region: null, slot_residents: null, slot_consciousness: null, slot_relations: null, slot_org: null },
+        u3SlotsChecked: false, u3Quiz: { q1: null, q2: null }, u3Discussed: false,
+        u4Match: {}, u4MatchChecked: false, u4Quiz: { q1: null, q2: null }, u4Discussed: false,
+        fQuiz: { q1: null, q2: null, q3: null, q4: null },
+        selfEval: { g1: null, g2: null, g3: null, g4: null, g5: null },
+        takeawayNote: ``
+      };
+      uiTemp = { u1SelectedLeft: null, u4SelectedLeft: null, u3SelectedWord: null, u3SelectedSlot: null };
+
+      renderAll();
+      saveState();
+      if (msgEl) msgEl.textContent = `【已重設】所有單元作答與自評已清空，可以重新展開探索！`;
+      announceA11y(`已重設全部學習紀錄。`);
+    }
+
+    // ==================== EXPORT SUMMARY (ZERO PII) ====================
+    function exportLearningSummary() {
+      var levelMap = { mastered: `已充分掌握`, review: `想再複習`, discuss: `想找老師或同學討論` };
+      var lines = [
+        `公民生活探索號：校園、社區與部落｜學習自我檢核筆記`,
+        `（本紀錄不含任何學生姓名、班級或座號等個人資料）`,
+        `--------------------------------------------------`,
+        `1. 學習進度總覽：`
+      ];
+      ['u1', 'u2', 'u3', 'u4', 'finale'].forEach(function(k, idx) {
+        var st = computeUnitStatus(k);
+        var label = idx < 4 ? `第 ${idx + 1} 站` : `終點站`;
+        lines.push(`- ${label}：${st.complete ? '已完成' : '尚待完成'}（${st.detail}）`);
+      });
+      lines.push(``);
+      lines.push(`2. 學習目標自我評量：`);
+      SELF_EVAL_GOALS.forEach(function(g) {
+        var ans = appState.selfEval[g.id];
+        lines.push(`- ${g.text} => ${ans ? levelMap[ans] : '尚未點選'}`);
+      });
+      lines.push(``);
+      lines.push(`3. 一句話探索筆記：`);
+      lines.push(appState.takeawayNote ? appState.takeawayNote : `（尚未填寫筆記）`);
+
+      var content = lines.join('\n');
+      var msgEl = document.getElementById('export-msg');
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: 'text/plain',
+          encoding: 'UTF-8',
+          filename: 'civics_exploration_notes.txt'
+        });
+        if (msgEl) msgEl.textContent = `【已匯出】學習探索筆記已準備下載！`;
+      } else {
+        var blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = 'civics_exploration_notes.txt';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        if (msgEl) msgEl.textContent = `【已匯出】學習探索筆記已下載！`;
+      }
+    }
+
+    // ==================== MASTER RENDER & INIT ====================
+    function renderAll() {
+      renderMatching('u1');
+      renderQuizGroup('u1', 'u1-quiz-container');
+      renderDiscussionUI('u1');
+
+      renderOrdering();
+      renderQuizGroup('u2', 'u2-quiz-container');
+      renderDiscussionUI('u2');
+
+      renderDiagram();
+      renderQuizGroup('u3', 'u3-quiz-container');
+      renderDiscussionUI('u3');
+
+      renderMatching('u4');
+      renderQuizGroup('u4', 'u4-quiz-container');
+      renderDiscussionUI('u4');
+
+      renderQuizGroup('finale', 'finale-quiz-container');
+      renderSelfEval();
+      updateAllProgress();
+    }
+
+    async function initApp() {
+      await loadState();
+      renderAll();
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        try { window.lucide.createIcons(); } catch (e) {}
+      }
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+      initApp();
+    });
+  </script>
+</body>
+</html>
